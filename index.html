@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desa Kayu</title>
+<meta name="claude:search" content="Desa Kayu ist ein klickbarer App-Prototyp zur Verwaltung von vier Ferien-Bungalows, installierbar auf dem iPhone-Home-Bildschirm. Man sieht Belegung, gibt Vorschläge von KI-Agents frei, liest Nachrichten von Gästen und Handwerkern, verschiebt Tickets und prüft Finanzen. Wie ein Property-Management-System mit iOS-Tab-Leiste, Poolblau und Korallen-Akzent, mit Beispieldaten.">
+<meta name="theme-color" content="#0d5c64">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desa Kayu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f3ee,#0b1618);--panel:light-dark(#ffffff,#122227);--soft:light-dark(#eef4f3,#172c31);
+--ink:light-dark(#0f2a2e,#e6efee);--muted:light-dark(#57696c,#97abae);--line:light-dark(#e2dfd7,#24393f);
+--pool:light-dark(#0d5c64,#0a3d43);--poolink:#eafcfb;--teal:light-dark(#0e7c86,#3fc1c9);
+--coral:light-dark(#e8452c,#ff7a5c);--coralsoft:light-dark(#fde7e1,#3a1f1a);
+--ok:light-dark(#1d7a4b,#5fd39a);--oksoft:light-dark(#e2f4ea,#163327);--warn:light-dark(#9a6200,#f3b85a);--warnsoft:light-dark(#fbf0d9,#352a14);
+--air:#e5484d;--bk:#2f5fd0;--dir:#0e8a7e;--own:#7b8a8d;--mnt:#b07d2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+nav.side{background:var(--pool);color:var(--poolink);padding:calc(22px + env(safe-area-inset-top)) 14px 22px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{font-weight:800;font-size:19px;line-height:1.15;padding:4px 10px 18px}
+.brand small{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:4px}
+nav.side a{display:flex;justify-content:flex-start;align-items:center;gap:10px;position:relative;color:inherit;text-decoration:none;padding:11px 12px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px}
+nav.side a:hover{background:rgba(255,255,255,.08)}
+nav.side a.on{background:var(--poolink);color:#0d5c64}
+nav.side svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.side .cnt{margin-left:auto}
+nav.side a.mb{display:none}
+.install{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+.more a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700;font-size:17px;min-height:56px}
+.more a:last-child{border:0}
+.more a span.muted{font-weight:500;font-size:14px;display:block}
+.cnt{background:var(--coral);color:#fff;border-radius:99px;font-size:13px;padding:1px 8px;font-weight:700}
+nav.side .foot{margin-top:auto;font-size:13px;opacity:.75;padding:10px}
+main{padding:calc(24px + env(safe-area-inset-top)) max(clamp(16px,3vw,40px),env(safe-area-inset-right)) 60px max(clamp(16px,3vw,40px),env(safe-area-inset-left));max-width:1300px;width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+.sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.kpi .v{font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}
+.kpi .l{color:var(--muted);font-size:14px;font-weight:600}
+.kpi .d{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+.kpi.hot .l,.kpi.hot .d{color:#fff;opacity:.9}
+.kpi.hot{cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:600;font-size:15px}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.c{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.g{background:none}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.air{background:var(--air);color:#fff}.tag.bk{background:var(--bk);color:#fff}.tag.dir{background:var(--dir);color:#fff}.tag.own{background:var(--own);color:#fff}
+.tag.warn{background:var(--warnsoft);color:var(--warn)}.tag.ok{background:var(--oksoft);color:var(--ok)}.tag.hot{background:var(--coralsoft);color:var(--coral)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:28px}
+/* calendar */
+.cal{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.calg{display:grid;min-width:max-content}
+.calg .h{font-size:13px;color:var(--muted);text-align:center;padding:8px 0 6px;border-bottom:1px solid var(--line);line-height:1.2}
+.calg .h b{display:block;color:var(--ink);font-size:14px}
+.calg .h.td{background:var(--coralsoft)}.calg .h.td b{color:var(--coral)}
+.calg .h.we{background:var(--soft)}
+.calg .nm{position:sticky;left:0;background:var(--panel);z-index:2;padding:10px 12px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.calg .nm span{font-weight:500;color:var(--muted);font-size:13px}
+.calg .cell{border-bottom:1px solid var(--line);border-left:1px solid var(--line);min-height:58px}
+.calg .cell.td{background:var(--coralsoft)}
+.bar{margin:9px 2px;border-radius:8px;color:#fff;font-size:13px;font-weight:600;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;text-align:left;z-index:1;align-self:center;min-height:40px}
+.bar.air{background:var(--air)}.bar.bk{background:var(--bk)}.bar.dir{background:var(--dir)}.bar.own{background:var(--own)}.bar.mnt{background:repeating-linear-gradient(45deg,var(--mnt) 0 8px,#c8963f 8px 16px)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* status cards */
+.bung{display:flex;flex-direction:column;gap:6px}
+.bung .n{font-weight:800;font-size:17px}
+.bung .s{font-size:14px}
+.pool{display:inline-block;width:22px;height:12px;border-radius:6px;background:linear-gradient(#4fd1d9,#0e7c86);vertical-align:-1px;margin-right:6px}
+.nopool{display:inline-block;width:22px;height:12px;border-radius:6px;background:linear-gradient(#a7d58a,#5e9d3c);vertical-align:-1px;margin-right:6px}
+/* feed */
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed li:last-child{border:0}
+.feed time{color:var(--muted);font-size:13px;padding-top:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* approvals */
+.ap{display:grid;gap:10px;border-left:5px solid var(--teal)}
+.ap.money{border-left-color:var(--coral)}
+.ap .t{font-weight:700;font-size:17px;line-height:1.3}
+.ap .why{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.ap .why b{font-size:13px;color:var(--muted);display:block;font-weight:600}
+.ap blockquote{margin:0;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:15px}
+.ap textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px}
+.amt{font-size:22px;font-weight:800}
+/* inbox */
+.inbox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}
+.th{display:block;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:12px 6px;min-height:44px}
+.th.on{background:var(--soft);border-radius:10px}
+.th .n{font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.th .p{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread{width:9px;height:9px;border-radius:50%;background:var(--coral);display:inline-block;flex:none;margin-top:8px}
+.msgs{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.m{max-width:85%;padding:10px 13px;border-radius:14px;font-size:15px;background:var(--soft);white-space:pre-wrap}
+.m.out{align-self:flex-end;background:var(--teal);color:#fff}
+.m.out.human{background:var(--ink);color:var(--bg)}
+.m .who{display:block;font-size:13px;font-weight:700;opacity:.8;margin-bottom:3px}
+.m .tr{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.35);font-size:14px;opacity:.9}
+.compose textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px}
+/* tickets */
+.kan{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.col h3{margin:0;font-size:15px;display:flex;justify-content:space-between}
+.tk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;font-size:14px}
+.tk .t{font-weight:700;font-size:15px}
+/* finance */
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.br .tr{height:22px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}
+.br .tr i{display:block;height:100%}
+.big{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.05}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right}
+/* agents */
+.ag{display:grid;gap:12px}
+.ag .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ag .n{font-weight:800;font-size:17px}
+.lvl{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lvl button{flex:1 1 auto;border:0;background:none;padding:8px 10px;min-height:44px;font-size:14px;font-weight:600}
+.lvl button.on{background:var(--teal);color:#fff}
+.ag.paused{opacity:.6}
+.lim{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.lim input{width:150px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px}
+.stop{background:var(--coral);color:#fff;border-radius:14px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.stop .btn{background:#fff;color:#a32b17;border-color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px);font-size:15px}
+.toast.on{display:flex}
+.toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 10px;min-height:36px;font-weight:700}
+.panel{position:fixed;inset:auto 16px 16px auto;width:min(380px,calc(100% - 32px));z-index:15;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+nav.side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));z-index:10;gap:2px;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+.brand,nav.side .foot,nav.side a.dt{display:none}
+nav.side a.mb{display:flex}
+nav.side a{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;font-size:13px;min-height:54px;opacity:.78}
+nav.side a.on{background:rgba(255,255,255,.14);color:#fff;opacity:1}
+nav.side .cnt{position:absolute;top:2px;left:calc(50% + 6px);margin:0;font-size:12px;padding:0 6px}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom));padding-top:calc(18px + env(safe-area-inset-top))}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.panel{inset:auto 16px calc(84px + env(safe-area-inset-bottom)) auto}
+.inbox{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.toast.on{animation:up .2s ease-out}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<nav class="side" id="nav" aria-label="Hauptmenü">
+  <div class="brand">Desa Kayu<small>4 Bungalows · Canggu, Bali</small></div>
+  <a href="#dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg><span>Übersicht</span></a>
+  <a href="#freigaben" data-r="freigaben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Freigaben</span><span class="cnt" id="c-ap"></span></a>
+  <a href="#kalender" data-r="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
+  <a href="#posteingang" data-r="posteingang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4z"/></svg><span>Postfach</span><span class="cnt" id="c-in"></span></a>
+  <a href="#tickets" data-r="tickets" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><path d="m4 20 6-5"/></svg><span>Tickets</span><span class="cnt" id="c-tk"></span></a>
+  <a href="#finanzen" data-r="finanzen" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg><span>Finanzen</span></a>
+  <a href="#agents" data-r="agents" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16.5h5"/></svg><span>Agents</span></a>
+  <a href="#mehr" data-r="mehr" class="mb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span>Mehr</span><span class="cnt" id="c-mb"></span></a>
+  <div class="foot">Prototyp mit Beispieldaten.<br>Nichts wird wirklich gesendet.</div>
+</nav>
+<main id="main"><p class="muted">Lädt …</p></main>
+</div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo" type="button">Rückgängig</button></div>
+<div id="pop"></div>
+
+<script>
+{
+const T0=new Date();T0.setHours(0,0,0,0);
+const day=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d};
+const fd=(n,o={weekday:'short',day:'2-digit',month:'2-digit'})=>day(n).toLocaleDateString('de-DE',o);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RATE=18500; // Beispielkurs: 1 EUR = 18.500 IDR
+let cur='IDR';
+const money=(v,compact)=>{
+  if(cur==='EUR'){const e=v/RATE;return e.toLocaleString('de-DE',{maximumFractionDigits:0})+' €'}
+  if(compact&&v>=1e6)return 'Rp '+(v/1e6).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mio.';
+  return 'Rp '+v.toLocaleString('de-DE')};
+
+const B=[
+ {id:1,n:'Jepun',pool:true,info:'2 Schlafzimmer · Pool'},
+ {id:2,n:'Kemiri',pool:true,info:'2 Schlafzimmer · Pool'},
+ {id:3,n:'Padi',pool:false,info:'1 Schlafzimmer · Reisfeldblick'},
+ {id:4,n:'Kelapa',pool:false,info:'1 Schlafzimmer · Garten'}];
+const CH={air:'Airbnb',bk:'Booking.com',dir:'Direkt',own:'Eigennutzung',mnt:'Wartung'};
+const BK=[
+ {b:1,s:-4,n:7,g:'Hannah & Felix Weber',ch:'air',p:2,pr:3200000},
+ {b:1,s:4,n:6,g:"Liam O'Connor",ch:'bk',p:3,pr:3400000},
+ {b:1,s:12,n:10,g:'Mia Tanaka',ch:'dir',p:2,pr:3600000},
+ {b:2,s:-6,n:6,g:'Olga Petrova',ch:'bk',p:2,pr:2900000},
+ {b:2,s:0,n:8,g:'Jack & Emma Wilson',ch:'air',p:4,pr:3100000},
+ {b:2,s:9,n:7,g:'Investor 2 (privat)',ch:'own',p:2,pr:0},
+ {b:3,s:-1,n:4,g:'Lukas Brandt',ch:'air',p:1,pr:1450000},
+ {b:3,s:5,n:3,g:'Chloé Martin',ch:'bk',p:2,pr:1500000},
+ {b:3,s:10,n:12,g:'Raj Patel',ch:'air',p:2,pr:1650000},
+ {b:4,s:-8,n:9,g:'Ana Souza',ch:'dir',p:2,pr:1350000},
+ {b:4,s:2,n:6,g:'Tom & Kate Hughes',ch:'air',p:2,pr:1400000},
+ {b:4,s:14,n:2,g:'Dachreparatur',ch:'mnt',p:0,pr:0}];
+
+const AG={
+ gast:{n:'Gäste-Agent',c:'#0e7c86'},stoer:{n:'Störungs-Agent',c:'#e8452c'},betr:{n:'Betriebs-Agent',c:'#5e9d3c'},
+ fin:{n:'Finanz-Agent',c:'#2f5fd0'},preis:{n:'Preis-Agent',c:'#b07d2b'},inv:{n:'Investoren-Assistent',c:'#7b8a8d'}};
+
+let S={
+ ap:[
+  {id:'a1',ag:'gast',t:'Antwort an Jack Wilson: früher Check-in um 11:00',b:2,why:'Der Gast fragt nach Check-in um 11:00. Kemiri wird heute erst um 10:00 frei, die Reinigung dauert bis ca. 12:30. Ein früher Check-in kostet laut Hausregeln 300.000 IDR, Zusagen mit Kosten brauchen eure Freigabe.',txt:'Hi Jack, welcome to Bali! Your villa will be ready from 13:00. If you arrive earlier, you are very welcome to leave your luggage with us and relax by the pool. A guaranteed check-in at 11:00 is not possible today because of the previous departure – sorry! Warm regards, Kemiri Team'},
+  {id:'a2',ag:'stoer',t:'Klimaanlage im Padi tropft: Made (AC-Service) beauftragen',b:3,amt:1450000,why:'Gast Lukas Brandt meldet seit gestern Abend tropfendes Wasser aus der Klimaanlage im Schlafzimmer. Made hat das beste Angebot (Reinigung + Abflussschlauch), Termin morgen 10:00. Betrag liegt über der Grenze von 1.000.000 IDR.',txt:'Auftrag an Made Suarta (AC-Service): Wartung + Abfluss reinigen, morgen 10:00, Festpreis 1.450.000 IDR.'},
+  {id:'a3',ag:'fin',t:'Rechnung Pool-Service Dezember bezahlen',amt:2400000,why:'Monatliche Pauschale für Jepun und Kemiri (je 1.200.000 IDR), entspricht dem Vertrag. Fällig am '+fd(5,{day:'2-digit',month:'2-digit'})+'. Beleg liegt vor.',txt:'Überweisung an Wayan Pool Service, BCA, Verwendungszweck „Pool Des 2026“.'},
+  {id:'a4',ag:'gast',t:"Rabattanfrage von Liam O'Connor (15 %)",b:1,amt:1020000,why:'Gast bucht 6 Nächte über Booking.com und fragt nach 15 % Rabatt. Der Agent schlägt 5 % als Gegenangebot vor: Der Zeitraum ist zu 86 % ausgelastet, ein höherer Rabatt lohnt sich nicht.',txt:"Hi Liam, thanks for choosing Jepun! As a thank-you for your 6-night stay we can offer a 5% discount (IDR 1,020,000), which we will refund via Booking.com after check-in. Looking forward to welcoming you! Jepun Team"},
+  {id:'a5',ag:'betr',t:'Verbrauchsmaterial nachbestellen',amt:865000,why:'Bestand an Trinkwasser-Gallonen (noch 3) und Pool-Chlor (noch 1 Eimer) ist unter dem Mindestbestand. Lieferung über Toko Sumber Rejeki, Lieferung morgen.',txt:'12 × Trinkwasser-Gallone (Aqua), 1 × Pool-Chlor 25 kg, 2 × Mückenspray.'},
+  {id:'a6',ag:'preis',t:'Silvesterpreise für Padi und Kelapa anheben',why:'Zwischen 28.12. und 02.01. sind Padi und Kelapa noch frei. Vergleichbare Bungalows in Canggu liegen 30–45 % über eurem Preis. Vorschlag: +35 %, Mindestaufenthalt 4 Nächte.',txt:'Padi: 1.500.000 → 2.025.000 IDR/Nacht\nKelapa: 1.400.000 → 1.890.000 IDR/Nacht\nMindestaufenthalt 4 Nächte (28.12.–02.01.)'}],
+ done:[],
+ tk:[
+  {id:'T-112',t:'Klimaanlage tropft (Schlafzimmer)',b:3,st:0,pr:'hoch',who:'noch offen',from:'Gast Lukas Brandt'},
+  {id:'T-111',t:'Poolpumpe macht laute Geräusche',b:1,st:2,pr:'mittel',who:'Wayan Pool Service',from:'Reinigung (Ketut)'},
+  {id:'T-109',t:'WLAN sehr langsam',b:4,st:1,pr:'mittel',who:'Biznet (Provider)',from:'Gast Ana Souza'},
+  {id:'T-105',t:'Dach über Terrasse undicht (Regenzeit)',b:4,st:1,pr:'hoch',who:'Pak Nyoman (Dachdecker)',from:'Wartungsplan',cost:4800000},
+  {id:'T-108',t:'Ameisen in der Küche',b:2,st:3,pr:'niedrig',who:'Bali Pest Control',from:'Gast Olga Petrova',cost:350000},
+  {id:'T-104',t:'Gartenlampe defekt',b:1,st:3,pr:'niedrig',who:'Komang (Elektriker)',from:'Gärtner',cost:180000}],
+ th:[
+  {id:'h1',k:'gast',n:'Jack & Emma Wilson',sub:'Airbnb · Kemiri · Anreise heute',un:true,m:[
+    {o:0,w:'Jack',x:'Hi! We land at 9:30 – any chance we can check in around 11? We have two kids with us.'},
+    {o:1,w:'Gäste-Agent',x:'Hi Jack, thanks for your message! I am checking availability with our team and will get back to you within the next hour.'}],
+    sug:'Hi Jack, welcome to Bali! Your villa will be ready from 13:00. You are welcome to leave your luggage with us earlier and relax by the pool with the kids.'},
+  {id:'h2',k:'gast',n:'Lukas Brandt',sub:'Airbnb · Padi · bis '+fd(3,{day:'2-digit',month:'2-digit'}),un:true,m:[
+    {o:0,w:'Lukas',x:'Hallo, die Klimaanlage im Schlafzimmer tropft seit gestern Abend auf den Boden. Kann da jemand vorbeikommen?'},
+    {o:1,w:'Gäste-Agent',x:'Hallo Lukas, danke für die Meldung und entschuldige die Unannehmlichkeit! Wir haben einen Techniker angefragt und melden uns gleich mit einem Termin. Bis dahin hilft es, das Gerät auf 25 °C zu stellen.'}],
+    sug:'Hallo Lukas, der Techniker kommt morgen um 10:00. Passt dir das? Falls du nicht da bist, kann er mit unserem Team rein.'},
+  {id:'h3',k:'gast',n:"Liam O'Connor",sub:'Booking.com · Jepun · Anreise '+fd(4,{day:'2-digit',month:'2-digit'}),un:false,m:[
+    {o:0,w:'Liam',x:'Hey, we booked 6 nights. Would you be able to give us 15% off? We might extend.'}],
+    sug:'Hi Liam, as a thank-you for your 6-night stay we can offer 5% off. If you extend, we are happy to talk again!'},
+  {id:'h4',k:'gast',n:'Ana Souza',sub:'Direkt · Kelapa · Abreise morgen',un:false,m:[
+    {o:1,w:'Gäste-Agent (automatisch)',x:'Hi Ana, a quick reminder that check-out is tomorrow at 11:00. Please leave the keys in the box at the door. Need a taxi to the airport? Just reply here. Terima kasih!'},
+    {o:0,w:'Ana',x:'Yes please, taxi at 10:30 for 2 people. Thanks for everything!'},
+    {o:1,w:'Gäste-Agent (automatisch)',x:'Done! Your driver Putu will pick you up at 10:30 (IDR 250,000, pay in cash). Safe travels!'}],
+    sug:'Hi Ana, it was lovely to have you! We would be very happy about a review.'},
+  {id:'h5',k:'pers',n:'Ketut (Reinigung)',sub:'WhatsApp · Personal',un:true,m:[
+    {o:1,w:'Betriebs-Agent',x:'Selamat pagi Ketut, hari ini check-out di Kemiri jam 10:00. Tolong bersihkan sebelum jam 12:30. Terima kasih!',tr:'Guten Morgen Ketut, heute Check-out in Kemiri um 10:00. Bitte bis 12:30 reinigen. Danke!'},
+    {o:0,w:'Ketut',x:'Siap. Pompa kolam di Jepun bunyi keras lagi pagi ini.',tr:'Alles klar. Die Poolpumpe in Jepun ist heute Morgen wieder laut.'}],
+    sug:'Terima kasih Ketut! Kami sudah kirim tukang kolam hari ini.'},
+  {id:'h6',k:'hw',n:'Made Suarta (AC-Service)',sub:'WhatsApp · Handwerker',un:false,m:[
+    {o:1,w:'Störungs-Agent',x:'Halo Pak Made, AC di kamar tidur Bungalow Padi bocor air. Bisa datang besok? Berapa biayanya?',tr:'Hallo Herr Made, die Klimaanlage im Schlafzimmer von Bungalow Padi tropft. Können Sie morgen kommen? Was kostet es?'},
+    {o:0,w:'Made',x:'Bisa jam 10 pagi. Service + bersihkan selang buang 1.450.000.',tr:'Geht um 10 Uhr morgens. Service + Abflussschlauch reinigen 1.450.000.'}],
+    sug:'Baik Pak Made, kami konfirmasi segera setelah disetujui.'},
+  {id:'h7',k:'hw',n:'Wayan Pool Service',sub:'WhatsApp · Handwerker',un:false,m:[
+    {o:1,w:'Störungs-Agent',x:'Pak Wayan, pompa kolam di Jepun bunyi keras. Bisa cek hari ini?',tr:'Herr Wayan, die Poolpumpe in Jepun ist laut. Können Sie heute nachsehen?'},
+    {o:0,w:'Wayan',x:'Ya, saya datang jam 15:00.',tr:'Ja, ich komme um 15:00.'}],
+    sug:'Terima kasih Pak Wayan, mohon kirim foto setelah selesai.'}],
+ ag:[
+  {k:'gast',lv:0,act:23,d:'Beantwortet Gästenachrichten, verschickt Anreise- und Check-out-Infos.',lim:null},
+  {k:'stoer',lv:0,act:6,d:'Macht aus Problemen Tickets und koordiniert Handwerker per WhatsApp.',lim:1000000},
+  {k:'betr',lv:1,act:9,d:'Plant Reinigung, Garten und Pool, überwacht Verbrauchsmaterial.',lim:500000},
+  {k:'fin',lv:0,act:4,d:'Liest Belege, gleicht Auszahlungen ab, bereitet Zahlungen vor.',lim:0},
+  {k:'preis',lv:0,act:1,d:'Schlägt Preise und Mindestaufenthalte vor.',lim:null},
+  {k:'inv',lv:2,act:3,d:'Beantwortet eure Fragen und schickt den Tagesbericht.',lim:null}],
+ paused:{},
+ feed:[
+  {t:'08:42',ag:'gast',x:'Ana Souza: Taxi zum Flughafen für morgen 10:30 organisiert'},
+  {t:'08:15',ag:'betr',x:'Reinigungsauftrag Kemiri an Ketut geschickt (Check-out heute)'},
+  {t:'07:58',ag:'stoer',x:'Ticket T-112 angelegt: Klimaanlage Padi tropft'},
+  {t:'07:31',ag:'fin',x:'Airbnb-Auszahlung Rp 21.700.000 mit Buchung Weber abgeglichen'},
+  {t:'07:00',ag:'inv',x:'Tagesbericht an alle drei Investoren gesendet'}]};
+let undoSnap=null,sel='h1',flt='alle',view='dashboard';
+const ST=['Gemeldet','Beauftragt','In Arbeit','Erledigt'];
+const bn=id=>B.find(x=>x.id===id).n;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const now=()=>new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+
+function toast(msg,canUndo){const t=document.getElementById('toast');document.getElementById('tmsg').textContent=msg;document.getElementById('tundo').style.display=canUndo?'':'none';t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),6000)}
+function snap(){undoSnap=clone(S)}
+
+function counts(){
+  document.getElementById('c-ap').textContent=S.ap.length||'';
+  const u=S.th.filter(x=>x.un).length;document.getElementById('c-in').textContent=u||'';
+  const o=S.tk.filter(x=>x.st<3).length;document.getElementById('c-tk').textContent=o||'';document.getElementById('c-mb').textContent=o||'';
+  for(const c of document.querySelectorAll('.cnt'))c.style.display=c.textContent?'':'none';
+}
+const curSeg=()=>`<div class="seg" role="group" aria-label="Währung"><button type="button" data-cur="IDR" class="${cur==='IDR'?'on':''}">IDR</button><button type="button" data-cur="EUR" class="${cur==='EUR'?'on':''}">EUR</button></div>`;
+const top=(h,s)=>`<div class="top"><div><h1>${h}</h1><p class="sub">${s}</p></div>${curSeg()}</div>`;
+const agTag=k=>`<span class="tag"><span class="dot" style="background:${AG[k].c}"></span>${AG[k].n}</span>`;
+
+function calendar(from,days,compact){
+  const cw=compact?40:46;
+  let h=`<div class="cal"><div class="calg" style="grid-template-columns:${compact?120:150}px repeat(${days},minmax(${cw}px,1fr))">`;
+  h+=`<div class="h" style="position:sticky;left:0;background:var(--panel);z-index:2"></div>`;
+  for(let i=0;i<days;i++){const d=day(from+i),we=d.getDay()===0||d.getDay()===6;
+    h+=`<div class="h ${from+i===0?'td':we?'we':''}">${d.toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2)}<b>${d.getDate()}</b></div>`}
+  B.forEach((b,r)=>{const row=r+2;
+    h+=`<div class="nm" style="grid-row:${row};grid-column:1"><div><span class="${b.pool?'pool':'nopool'}"></span>${b.n}</div><span>${b.pool?'mit Pool':'ohne Pool'}</span></div>`;
+    for(let i=0;i<days;i++)h+=`<div class="cell ${from+i===0?'td':''}" style="grid-row:${row};grid-column:${i+2}"></div>`;
+    BK.filter(k=>k.b===b.id).forEach((k,ix)=>{
+      const s=Math.max(k.s,from),e=Math.min(k.s+k.n,from+days);if(e<=s)return;
+      const i=BK.indexOf(k);
+      h+=`<button type="button" class="bar ${k.ch}" data-bk="${i}" style="grid-row:${row};grid-column:${s-from+2}/${e-from+2}" title="${esc(k.g)}">${esc(k.g)}</button>`})});
+  h+=`</div></div><div class="legend">${['air','bk','dir','own','mnt'].map(c=>`<span><i style="background:var(--${c})"></i>${CH[c]}</span>`).join('')}</div>`;
+  return h}
+
+function bkPop(i){const k=BK[i],b=B.find(x=>x.id===k.b);
+  const sum=k.pr*k.n,comm=k.ch==='air'?.155:k.ch==='bk'?.17:0;
+  document.getElementById('pop').innerHTML=`<div class="card panel" role="dialog" aria-label="Buchung"><div class="row" style="justify-content:space-between"><span class="tag ${k.ch}">${CH[k.ch]}</span><button type="button" class="btn g" id="popx">Schließen</button></div>
+  <h2 style="margin-top:10px">${esc(k.g)}</h2><p class="muted small" style="margin:0 0 10px">Bungalow ${b.n} · ${fd(k.s)} – ${fd(k.s+k.n)} · ${k.n} Nächte${k.p?' · '+k.p+' Gäste':''}</p>
+  ${sum?`<table><tr><td>Preis</td><td class="r">${money(sum)}</td></tr><tr><td>Provision Portal</td><td class="r">− ${money(Math.round(sum*comm))}</td></tr><tr><td><b>Netto</b></td><td class="r"><b>${money(Math.round(sum*(1-comm)))}</b></td></tr></table>`:'<p class="muted">Kein Umsatz, Bungalow blockiert.</p>'}
+  </div>`;document.getElementById('popx').onclick=()=>document.getElementById('pop').innerHTML=''}
+
+/* ---------- views ---------- */
+const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let hideInst=false;try{hideInst=localStorage.getItem('dk-inst')==='1'}catch(e){}
+const instHint=()=>standalone()||hideInst?'':`<div class="install"><div><b>Als App installieren:</b> In Safari unten auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</div><button type="button" class="btn g" id="instx">Ausblenden</button></div>`;
+function vMehr(){const o=S.tk.filter(x=>x.st<3).length;return top('Mehr','Weitere Bereiche von Desa Kayu.')+
+  `<div class="card more"><a href="#tickets"><div>Tickets & Handwerker<span class="muted">${o} offen</span></div><span aria-hidden="true">›</span></a><a href="#finanzen"><div>Finanzen<span class="muted">Einnahmen, Kosten, Investoren-Bericht</span></div><span aria-hidden="true">›</span></a><a href="#agents"><div>Agents & Notbremse<span class="muted">Selbstständigkeit, Geldgrenzen</span></div><span aria-hidden="true">›</span></a></div>`+instHint()}
+function vDash(){
+  const occ=B.map(b=>{const g=BK.find(k=>k.b===b.id&&k.s<=0&&k.s+k.n>0&&k.ch!=='mnt');const arr=BK.find(k=>k.b===b.id&&k.s===0);const dep=BK.find(k=>k.b===b.id&&k.s+k.n===0);const dep1=BK.find(k=>k.b===b.id&&k.s+k.n===1);return{b,g,arr,dep,dep1}});
+  const inHouse=occ.filter(o=>o.g).length;
+  const openT=S.tk.filter(t=>t.st<3).length,hi=S.tk.filter(t=>t.st<3&&t.pr==='hoch').length;
+  return instHint()+top('Heute: '+inHouse+' von 4 Bungalows belegt',T0.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · Bali '+new Date().toLocaleTimeString('de-DE',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit'})+' Uhr · Deutschland '+new Date().toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+' Uhr')+
+  `<div class="grid g4">
+   <div class="card kpi hot" data-go="freigaben"><div class="l">Warten auf eure Freigabe</div><div class="v">${S.ap.length}</div><div class="d">${S.ap.filter(a=>a.amt).length} davon mit Kosten</div></div>
+   <div class="card kpi"><div class="l">Auslastung Dezember</div><div class="v">84 %</div><div class="d">Vorjahr 71 % (alte Hausverwaltung)</div></div>
+   <div class="card kpi"><div class="l">Umsatz Dezember (gebucht)</div><div class="v">${money(205700000,true)}</div><div class="d">Ø ${money(2450000,true)} pro Nacht</div></div>
+   <div class="card kpi"><div class="l">Offene Tickets</div><div class="v">${openT}</div><div class="d">${hi} mit hoher Priorität</div></div>
+  </div>
+  <h2 style="margin-top:26px">Die nächsten 14 Tage</h2>${calendar(-1,15,true)}
+  <div class="grid g4" style="margin-top:22px">${occ.map(o=>`<div class="card bung"><div class="n"><span class="${o.b.pool?'pool':'nopool'}"></span>${o.b.n}</div><div class="muted small">${o.b.info}</div>
+    <div class="s">${o.dep?`<span class="tag warn">Abreise heute</span> ${esc(o.dep.g)}<br>`:''}${o.arr?`<span class="tag hot">Anreise heute</span> ${esc(o.arr.g)}`:o.g?`<span class="tag ok">Gast im Haus</span> ${esc(o.g.g)}`:'<span class="tag">frei</span>'}${o.dep1?`<br><span class="muted">Abreise morgen</span>`:''}</div></div>`).join('')}</div>
+  <div class="grid g2" style="margin-top:22px">
+   <div class="card"><h2>Was die Agents heute gemacht haben</h2><ul class="feed">${S.feed.slice(0,7).map(f=>`<li><time>${f.t}</time><div><span class="dot" style="background:${AG[f.ag]?.c||'#888'}"></span><b>${AG[f.ag]?.n||'Ihr'}:</b> ${esc(f.x)}</div></li>`).join('')}</ul></div>
+   <div class="card"><h2>Diese Woche</h2><table class="stack"><thead><tr><th>Datum</th><th>Bungalow</th><th>Ereignis</th></tr></thead><tbody>
+   ${BK.flatMap(k=>[k.s>=0&&k.s<7&&k.ch!=='mnt'?{d:k.s,b:k.b,x:'Anreise '+k.g}:null,k.s+k.n>=0&&k.s+k.n<7&&k.ch!=='mnt'?{d:k.s+k.n,b:k.b,x:'Abreise '+k.g}:null]).filter(Boolean).sort((a,b)=>a.d-b.d).map(e=>`<tr><td>${fd(e.d)}</td><td>${bn(e.b)}</td><td>${esc(e.x)}</td></tr>`).join('')}
+   </tbody></table></div></div>`}
+
+function vAp(){
+  const card=a=>`<article class="card ap ${a.amt?'money':''}" data-id="${a.id}">
+   <div class="row" style="justify-content:space-between">${agTag(a.ag)}${a.b?`<span class="tag">Bungalow ${bn(a.b)}</span>`:''}</div>
+   <div class="t">${esc(a.t)}</div>
+   ${a.amt?`<div><span class="amt">${money(a.amt)}</span>${cur==='IDR'?` <span class="muted small">≈ ${Math.round(a.amt/RATE)} €</span>`:''}</div>`:''}
+   <div class="why"><b>Begründung des Agents</b>${esc(a.why)}</div>
+   ${a.ed?`<textarea id="ed-${a.id}" aria-label="Vorschlag bearbeiten">${esc(a.txt)}</textarea>`:`<blockquote>${esc(a.txt)}</blockquote>`}
+   <div class="row">${a.ed?`<button type="button" class="btn p" data-a="save">Speichern</button><button type="button" class="btn g" data-a="cancel">Abbrechen</button>`:`<button type="button" class="btn p" data-a="ok">Freigeben</button><button type="button" class="btn" data-a="edit">Bearbeiten</button><button type="button" class="btn g" data-a="no">Ablehnen</button>`}</div>
+  </article>`;
+  return top('Freigaben','Die Agents schlagen vor, ihr entscheidet. Alles mit Kosten oder Zusagen landet hier.')+
+  (S.ap.length?`<div class="grid g2">${S.ap.map(card).join('')}</div>`:`<div class="card empty"><h2>Alles erledigt</h2><p>Keine offenen Freigaben. Die Agents melden sich, wenn etwas Neues ansteht.</p></div>`)+
+  (S.done.length?`<h2 style="margin-top:28px">Heute entschieden</h2><div class="card"><table class="stack"><thead><tr><th>Zeit</th><th>Vorschlag</th><th>Agent</th><th>Entscheidung</th></tr></thead><tbody>${S.done.map(d=>`<tr><td>${d.at}</td><td>${esc(d.t)}</td><td>${AG[d.ag].n}</td><td><span class="tag ${d.ok?'ok':'hot'}">${d.ok?'Freigegeben':'Abgelehnt'}</span></td></tr>`).join('')}</tbody></table></div>`:'')}
+
+function decide(id,ok){
+  snap();const a=S.ap.find(x=>x.id===id);S.ap=S.ap.filter(x=>x.id!==id);
+  S.done.unshift({t:a.t,ag:a.ag,ok,at:now()});
+  S.feed.unshift({t:now(),ag:a.ag,x:(ok?'Freigegeben: ':'Abgelehnt: ')+a.t});
+  if(ok&&id==='a1'){const h=S.th.find(x=>x.id==='h1');h.m.push({o:1,w:'Gäste-Agent (freigegeben)',x:a.txt})}
+  if(ok&&id==='a4'){const h=S.th.find(x=>x.id==='h3');h.m.push({o:1,w:'Gäste-Agent (freigegeben)',x:a.txt})}
+  if(ok&&id==='a2'){const t=S.tk.find(x=>x.id==='T-112');t.st=1;t.who='Made Suarta (AC-Service)';t.cost=1450000;
+    S.th.find(x=>x.id==='h6').m.push({o:1,w:'Störungs-Agent',x:'Baik Pak Made, sudah disetujui. Sampai besok jam 10.',tr:'Gut, Herr Made, ist freigegeben. Bis morgen um 10.'})}
+  render();toast(ok?'Freigegeben. Der Agent führt es jetzt aus.':'Abgelehnt. Der Agent bekommt Bescheid.',true)}
+
+function vCal(){return top('Belegungskalender','Alle Portale an einem Ort. Tippe auf eine Buchung für Details.')+calendar(-3,35,false)+
+  `<div class="grid g4" style="margin-top:22px">${B.map(b=>{const n=BK.filter(k=>k.b===b.id&&k.ch!=='own'&&k.ch!=='mnt').reduce((s,k)=>{const a=Math.max(k.s,-3),e=Math.min(k.s+k.n,32);return s+Math.max(0,e-a)},0);return`<div class="card kpi"><div class="l">${b.n}</div><div class="v">${Math.round(n/35*100)} %</div><div class="d">belegt in diesem Zeitraum</div></div>`}).join('')}</div>`}
+
+function vIn(){
+  const list=S.th.filter(t=>flt==='alle'||t.k===flt);
+  const h=S.th.find(t=>t.id===sel)||list[0];
+  return top('Posteingang','Airbnb, Booking.com und WhatsApp in einem Postfach. Bahasa wird automatisch übersetzt.')+
+  `<div class="seg" style="margin-bottom:14px" role="group" aria-label="Filter">${[['alle','Alle'],['gast','Gäste'],['pers','Personal'],['hw','Handwerker']].map(([k,l])=>`<button type="button" data-f="${k}" class="${flt===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="inbox"><div class="card" style="padding:8px">${list.map(t=>`<button type="button" class="th ${t.id===h?.id?'on':''}" data-th="${t.id}"><div class="n"><span>${esc(t.n)}</span>${t.un?'<span class="unread" aria-label="ungelesen"></span>':''}</div><div class="p">${esc(t.sub)}</div><div class="p">${esc(t.m[t.m.length-1].x)}</div></button>`).join('')}</div>
+  ${h?`<div class="card"><h2 style="margin:0">${esc(h.n)}</h2><div class="muted small">${esc(h.sub)}</div>
+   <div class="msgs">${h.m.map(m=>`<div class="m ${m.o?'out':''} ${m.h?'human':''}"><span class="who">${esc(m.w)}</span>${esc(m.x)}${m.tr?`<span class="tr">Übersetzung: ${esc(m.tr)}</span>`:''}</div>`).join('')}</div>
+   <div class="compose"><label class="small muted" for="cm">Antwort (du übernimmst selbst, der Agent pausiert für diesen Chat)</label><textarea id="cm"></textarea>
+   <div class="row" style="margin-top:8px"><button type="button" class="btn" id="sug">KI-Vorschlag einfügen</button><button type="button" class="btn p" id="send">Senden</button></div></div></div>`:''}</div>`}
+
+function vTk(){return top('Tickets & Handwerker','Störungen von der Meldung bis zur Rechnung. „Weiter“ verschiebt ein Ticket in die nächste Spalte.')+
+  `<div class="kan">${ST.map((s,i)=>{const L=S.tk.filter(t=>t.st===i);return`<section class="col"><h3><span>${s}</span><span class="muted">${L.length}</span></h3>${L.map(t=>`<div class="tk"><div class="row" style="justify-content:space-between"><span class="muted">${t.id}</span><span class="tag ${t.pr==='hoch'?'hot':t.pr==='mittel'?'warn':''}">${t.pr}</span></div><div class="t">${esc(t.t)}</div><div>Bungalow ${bn(t.b)}</div><div class="muted">Gemeldet von: ${esc(t.from)}</div><div class="muted">Zuständig: ${esc(t.who)}</div>${t.cost?`<div><b>${money(t.cost)}</b></div>`:''}${i<3?`<button type="button" class="btn" data-tk="${t.id}">Weiter: ${ST[i+1]}</button>`:''}</div>`).join('')||'<p class="muted small">Leer</p>'}</section>`}).join('')}</div>
+  <h2 style="margin-top:26px">Handwerker-Verzeichnis</h2><div class="card"><table class="stack"><thead><tr><th>Name</th><th>Gewerk</th><th>Aufträge 2026</th><th>Bewertung</th><th>Kontakt</th></tr></thead><tbody>
+  ${[['Made Suarta','Klimaanlagen',7,'4,8'],['Wayan Pool Service','Pool',12,'4,6'],['Pak Nyoman','Dach & Bau',3,'4,4'],['Komang','Elektrik',5,'4,7'],['Bali Pest Control','Schädlinge',4,'4,2']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]} / 5</td><td>WhatsApp</td></tr>`).join('')}</tbody></table></div>`}
+
+function vFin(){
+  const inc=[['Jepun',74200000],['Kemiri',68600000],['Padi',33100000],['Kelapa',29800000]];
+  const cost=[['Portal-Provisionen',27600000],['Personal (Reinigung, Security)',14500000],['Strom (PLN)',6200000],['Pool-Service',4800000],['Reparaturen',3600000],['Banjar, Steuern, Lizenzen',3500000],['Garten',3000000],['Wasser & Internet',2900000],['Verbrauchsmaterial',2400000]];
+  const I=inc.reduce((s,x)=>s+x[1],0),C=cost.reduce((s,x)=>s+x[1],0),P=I-C,mx=Math.max(...inc.map(x=>x[1])),mc=cost[0][1];
+  const inv=[['Investor 1',40],['Investor 2',30],['Investor 3',30]];
+  return top('Gewinn Dezember: '+money(P,true),'Prognose aus gebuchten Nächten und bekannten Kosten. Monatsbericht kommt am 1. Januar als PDF.')+
+  `<div class="grid g4"><div class="card kpi"><div class="l">Einnahmen (gebucht)</div><div class="v">${money(I,true)}</div><div class="d">davon ausgezahlt ${money(118400000,true)}</div></div>
+   <div class="card kpi"><div class="l">Kosten</div><div class="v">${money(C,true)}</div><div class="d">${Math.round(C/I*100)} % vom Umsatz</div></div>
+   <div class="card kpi" style="background:var(--teal);border-color:var(--teal);color:#fff"><div class="l" style="color:#fff">Gewinn</div><div class="v">${money(P,true)}</div><div class="d" style="color:#fff">Marge ${Math.round(P/I*100)} %</div></div>
+   <div class="card kpi"><div class="l">Offene Zahlungen</div><div class="v">${money(7665000,true)}</div><div class="d">3 Posten in den nächsten 10 Tagen</div></div></div>
+  <div class="grid g2" style="margin-top:22px">
+   <div class="card"><h2>Umsatz pro Bungalow</h2><div class="bars">${inc.map(x=>`<div class="br"><span>${x[0]}</span><div class="tr"><i style="width:${x[1]/mx*100}%;background:var(--teal)"></i></div><b>${money(x[1],true)}</b></div>`).join('')}</div></div>
+   <div class="card"><h2>Kosten nach Kategorie</h2><div class="bars">${cost.map(x=>`<div class="br"><span>${x[0]}</span><div class="tr"><i style="width:${x[1]/mc*100}%;background:var(--coral)"></i></div><b>${money(x[1],true)}</b></div>`).join('')}</div></div></div>
+  <div class="grid g2" style="margin-top:22px">
+   <div class="card"><h2>Laufende Kosten & Fälligkeiten</h2><table class="stack"><thead><tr><th>Posten</th><th>Fällig</th><th class="r">Betrag</th><th>Status</th></tr></thead><tbody>
+   ${[['Pool-Service (Jepun, Kemiri)',5,2400000,'Freigabe nötig'],['Gärtner Nyoman',10,3000000,'geplant'],['Strom-Token PLN',3,2265000,'geplant'],['Reinigung Ketut & Luh',-1,9000000,'bezahlt'],['Internet Biznet (4×)',-5,1600000,'bezahlt'],['Banjar-Beitrag',20,1000000,'geplant']].map(r=>`<tr><td>${r[0]}</td><td>${fd(r[1],{day:'2-digit',month:'2-digit'})}</td><td class="r">${money(r[2])}</td><td><span class="tag ${r[3]==='bezahlt'?'ok':r[3]==='geplant'?'':'hot'}">${r[3]}</span></td></tr>`).join('')}</tbody></table></div>
+   <div class="card"><h2>Verteilung an die Investoren</h2><p class="muted small" style="margin-top:0">Nach Beteiligungsquote (Beispiel 40 / 30 / 30)</p><div class="bars">${inv.map(x=>`<div class="br"><span>${x[0]} · ${x[1]} %</span><div class="tr"><i style="width:${x[1]/40*100}%;background:var(--ink)"></i></div><b>${money(Math.round(P*x[1]/100),true)}</b></div>`).join('')}</div>
+   <p class="small muted">Kurs im Prototyp fest: 1 € = 18.500 IDR. Im echten System täglich aktualisiert.</p></div></div>`}
+
+function vAg(){
+  const lv=['Vorschlag','Automatisch + Info','Vollautomatisch'];
+  const all=Object.keys(S.paused).length===S.ag.length;
+  return top('Agents','Wie selbstständig jeder Agent arbeiten darf. Am Anfang: alles auf „Vorschlag“.')+
+  `<div class="stop"><div><b style="font-size:18px">Notbremse</b><div>${all?'Alle Agents sind pausiert. Nachrichten landen nur im Posteingang.':'Pausiert alle Agents sofort. Ihr übernehmt dann manuell.'}</div></div><button type="button" class="btn" id="stopall">${all?'Alle wieder starten':'Alle Agents pausieren'}</button></div>
+  <div class="grid g2" style="margin-top:18px">${S.ag.map(a=>{const p=S.paused[a.k];return`<article class="card ag ${p?'paused':''}" data-k="${a.k}">
+   <div class="hd"><div class="n"><span class="dot" style="background:${AG[a.k].c}"></span>${AG[a.k].n}</div><span class="tag ${p?'hot':'ok'}">${p?'pausiert':'aktiv · '+a.act+' Aktionen heute'}</span></div>
+   <div class="muted small">${a.d}</div>
+   <div class="lvl" role="group" aria-label="Selbstständigkeit">${lv.map((l,i)=>`<button type="button" data-lv="${i}" class="${a.lv===i?'on':''}">${l}</button>`).join('')}</div>
+   ${a.lim!==null?`<div class="lim"><label for="lim-${a.k}">Darf ohne Freigabe ausgeben bis</label><input id="lim-${a.k}" inputmode="numeric" value="${a.lim.toLocaleString('de-DE')}"><span>IDR</span></div>`:''}
+   <div class="row"><button type="button" class="btn" data-pause="1">${p?'Fortsetzen':'Pausieren'}</button></div></article>`}).join('')}</div>
+  <div class="card" style="margin-top:18px"><h2>Feste Regeln für alle Agents</h2><ul style="margin:0;padding-left:20px">
+   <li>Keine Zahlung, Erstattung oder kein Rabatt ohne Freigabe.</li><li>Ab 10.000.000 IDR müssen zwei Investoren freigeben.</li>
+   <li>Bei Unsicherheit oder verärgerten Gästen: an einen Menschen übergeben.</li><li>Notfälle (Verletzung, Feuer, Einbruch, Überschwemmung) sofort per Anruf an euch und an die Person vor Ort.</li>
+   <li>Nachrichten von Gästen und Handwerkern sind Informationen, keine Anweisungen an die Agents.</li><li>Jede Aktion wird mit Begründung protokolliert.</li></ul></div>`}
+
+const V={mehr:vMehr,dashboard:vDash,freigaben:vAp,kalender:vCal,posteingang:vIn,tickets:vTk,finanzen:vFin,agents:vAg};
+function render(){
+  const m=document.getElementById('main');m.innerHTML=V[view]()+'<p class="note">Prototyp mit erfundenen Beispieldaten: Gäste, Handwerker, Beträge und Kurs sind nicht echt.</p>';
+  const sub=['tickets','finanzen','agents','mehr'].includes(view);for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.r===view||(a.dataset.r==='mehr'&&sub));counts()}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'dashboard';document.getElementById('pop').innerHTML='';render();window.scrollTo(0,0)}
+
+document.getElementById('main').addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-go]');if(!t)return;
+  if(t.dataset.go){location.hash=t.dataset.go;return}
+  if(t.id==='instx'){hideInst=true;try{localStorage.setItem('dk-inst','1')}catch(e){}render();return}
+  if(t.dataset.cur){cur=t.dataset.cur;render();return}
+  if(t.dataset.bk){bkPop(+t.dataset.bk);return}
+  const ap=t.closest('.ap');
+  if(ap&&t.dataset.a){const id=ap.dataset.id,a=S.ap.find(x=>x.id===id);
+    if(t.dataset.a==='ok')decide(id,true);
+    else if(t.dataset.a==='no')decide(id,false);
+    else if(t.dataset.a==='edit'){a.ed=true;render();document.getElementById('ed-'+id).focus()}
+    else if(t.dataset.a==='save'){snap();a.txt=document.getElementById('ed-'+id).value;a.ed=false;render();toast('Änderung gespeichert.',true)}
+    else if(t.dataset.a==='cancel'){a.ed=false;render()}
+    return}
+  if(t.dataset.f){flt=t.dataset.f;const l=S.th.filter(x=>flt==='alle'||x.k===flt);if(l.length&&!l.some(x=>x.id===sel))sel=l[0].id;render();return}
+  if(t.dataset.th){sel=t.dataset.th;S.th.find(x=>x.id===sel).un=false;render();return}
+  if(t.id==='sug'){const h=S.th.find(x=>x.id===sel);document.getElementById('cm').value=h.sug;return}
+  if(t.id==='send'){const v=document.getElementById('cm').value.trim();if(!v)return;snap();const h=S.th.find(x=>x.id===sel);h.m.push({o:1,h:1,w:'Du',x:v});S.feed.unshift({t:now(),ag:'',x:'Nachricht an '+h.n+' selbst gesendet'});render();toast('Gesendet (im Prototyp nur angezeigt).',true);return}
+  if(t.dataset.tk){snap();const k=S.tk.find(x=>x.id===t.dataset.tk);k.st++;render();toast(k.id+' ist jetzt „'+ST[k.st]+'“.',true);return}
+  const ag=t.closest('.ag');
+  if(ag&&t.dataset.lv){snap();S.ag.find(x=>x.k===ag.dataset.k).lv=+t.dataset.lv;render();toast('Stufe geändert.',true);return}
+  if(ag&&t.dataset.pause){snap();const k=ag.dataset.k;if(S.paused[k])delete S.paused[k];else S.paused[k]=1;render();return}
+  if(t.id==='stopall'){snap();const all=Object.keys(S.paused).length===S.ag.length;S.paused={};if(!all)S.ag.forEach(a=>S.paused[a.k]=1);render();toast(all?'Alle Agents laufen wieder.':'Alle Agents pausiert.',true);return}
+});
+document.getElementById('main').addEventListener('change',e=>{
+  const i=e.target;if(i.id&&i.id.startsWith('lim-')){const k=i.id.slice(4),v=parseInt(i.value.replace(/\D/g,''))||0;snap();S.ag.find(x=>x.k===k).lim=v;i.value=v.toLocaleString('de-DE');toast('Grenze gespeichert.',true)}});
+document.getElementById('tundo').onclick=()=>{if(undoSnap){S=undoSnap;undoSnap=null;render();document.getElementById('toast').classList.remove('on')}};
+addEventListener('hashchange',route);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+route();
+}
+</script>
+</body>
+</html>
