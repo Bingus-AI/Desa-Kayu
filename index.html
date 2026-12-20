@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desa Kayu</title>
-<meta name="claude:search" content="Desa Kayu ist ein klickbarer App-Prototyp zur Verwaltung von vier Ferien-Bungalows, installierbar auf dem iPhone-Home-Bildschirm. Man gibt Vorschläge von KI-Agents frei, prüft Anreise-Checklisten, verfolgt Langzeit-Anfragen mit Monatspreisliste, liest Nachrichten und Lernfälle, verschiebt Tickets und schlägt in einer Wissensdatenbank nach. Wie ein Property-Management-System mit iOS-Tab-Leiste, Poolblau und Korallen-Akzent.">
+<meta name="claude:search" content="Desa Kayu ist ein klickbarer App-Prototyp zur Verwaltung von vier Ferien-Bungalows, installierbar auf dem iPhone-Home-Bildschirm. Man gibt Vorschläge von KI-Agents frei, plant An- und Abreisen für morgen, führt eine Wartungsliste mit Fotos und Kosten, erstellt ein Anreise-PDF mit Google-Pin, prüft Anreise-Checklisten, verfolgt Langzeit-Anfragen mit Monatspreisliste, liest Nachrichten und Lernfälle, verschiebt Tickets und schlägt in einer Wissensdatenbank nach. Wie ein Property-Management-System mit iOS-Tab-Leiste, Poolblau und Korallen-Akzent.">
 <meta name="theme-color" content="#0d5c64">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
-nav.side{background:var(--pool);color:var(--poolink);padding:calc(22px + env(safe-area-inset-top)) 14px 22px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+nav.side{background:var(--pool);color:var(--poolink);padding:calc(22px + env(safe-area-inset-top)) 14px 22px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{font-weight:800;font-size:19px;line-height:1.15;padding:4px 10px 18px}
 .brand small{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:4px}
 nav.side a{display:flex;justify-content:flex-start;align-items:center;gap:10px;position:relative;color:inherit;text-decoration:none;padding:11px 12px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px}
@@ -161,7 +161,7 @@ td.r,th.r{text-align:right}
 .empty{text-align:center;padding:36px 16px;color:var(--muted)}
 @media(max-width:900px){
 .app{grid-template-columns:minmax(0,1fr)}
-nav.side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));z-index:10;gap:2px;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+nav.side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;overflow:visible;flex-direction:row;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));z-index:10;gap:2px;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
 .brand,nav.side .foot,nav.side a.dt{display:none}
 nav.side a.mb{display:flex}
 nav.side a{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;font-size:13px;min-height:54px;opacity:.78}
@@ -215,6 +215,38 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .qa svg{width:30px;height:30px;color:var(--teal)}
 .br .tag{font-size:11px;padding:1px 6px;margin-left:4px}
 @media(max-width:700px){.bx{grid-template-columns:minmax(0,1fr)}.pv img{max-height:300px}}
+/* Betrieb */
+.qas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:16px}
+.qas .qa{margin-top:0}
+.fld textarea,.ta{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--bg);font-size:16px;font-weight:500;min-height:84px;resize:vertical;font-family:inherit}
+.in{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px;min-height:44px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.btn{display:inline-flex;align-items:center;cursor:pointer}
+.panel.tall{max-height:calc(100dvh - 32px - env(safe-area-inset-top));overflow:auto}
+.tkimg{width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin:0 0 10px;display:block;background:var(--soft)}
+.tkth{width:100%;height:110px;object-fit:cover;border-radius:8px}
+.cb{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:36px;cursor:pointer}
+.cb input{width:20px;height:20px;margin:0;flex:none}
+.flow{margin:0;padding-left:22px}.flow li{margin:6px 0}
+.chk li.ag{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;min-height:44px;font-size:15px}
+.tkl{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;min-height:44px;text-align:left;margin-top:6px;font-size:15px}
+blockquote.msg{margin:0;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:14px;background:var(--bg);overflow-wrap:anywhere}
+details.fw{border-top:1px solid var(--line);padding:6px 0}
+details.fw summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:40px minmax(0,170px) minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.step .w2{grid-column:2/-1}
+.step b{display:block;margin-bottom:6px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;display:grid;place-items:center}
+.ph{border:1px dashed var(--line);border-radius:10px;background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;font-size:13px;color:var(--muted);text-align:center;padding:0;cursor:pointer;margin-bottom:6px}
+.ph span{padding:6px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.hsi{display:grid;gap:6px;align-content:start}
+.hsi b{margin:0}
+.team td{vertical-align:top}
+@media(max-width:900px){.panel.tall{max-height:calc(100dvh - 116px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}}
+@media(max-width:600px){.step{grid-template-columns:34px minmax(0,1fr)}.step>div:nth-child(n+2){grid-column:2}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -226,11 +258,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   <a href="#freigaben" data-r="freigaben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Freigaben</span><span class="cnt" id="c-ap"></span></a>
   <a href="#kalender" data-r="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
   <a href="#posteingang" data-r="posteingang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4z"/></svg><span>Postfach</span><span class="cnt" id="c-in"></span></a>
+  <a href="#morgen" data-r="morgen" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Plan für morgen</span></a>
   <a href="#anfragen" data-r="anfragen" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M18.5 8v6M15.5 11h6"/></svg><span>Anfragen</span><span class="cnt" id="c-ld"></span></a>
-  <a href="#tickets" data-r="tickets" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><path d="m4 20 6-5"/></svg><span>Tickets</span><span class="cnt" id="c-tk"></span></a>
+  <a href="#tickets" data-r="tickets" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><path d="m4 20 6-5"/></svg><span>Wartung</span><span class="cnt" id="c-tk"></span></a>
+  <a href="#anreise" data-r="anreise" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Anreise-Paket</span></a>
   <a href="#wissen" data-r="wissen" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Wissen</span></a>
   <a href="#finanzen" data-r="finanzen" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg><span>Finanzen</span></a>
   <a href="#belege" data-r="belege" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Belege</span></a>
+  <a href="#team" data-r="team" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2c2.6-.3 4.6 1.4 5 4.3"/></svg><span>Team</span></a>
   <a href="#agents" data-r="agents" class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16.5h5"/></svg><span>Agents</span></a>
   <a href="#mehr" data-r="mehr" class="mb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span>Mehr</span><span class="cnt" id="c-mb"></span></a>
   <div class="foot">Prototyp. Fälle aus dem echten Airbnb-Postfach, Namen geändert. Nichts wird wirklich gesendet.</div>
@@ -266,13 +301,14 @@ const CH={air:'Airbnb',bk:'Booking.com',dir:'Direkt',req:'Anfrage, noch offen',m
 let xm=Math.round((new Date(T0.getFullYear(),11,23)-T0)/864e5);if(xm<1)xm=Math.round((new Date(T0.getFullYear()+1,11,23)-T0)/864e5);
 const BK=[
  {b:1,s:-3,n:3,g:'Sofia R.',ch:'air',p:1,pr:700000},
- {b:1,s:0,n:10,g:'Jonas K.',ch:'air',p:1,pr:680000},
- {b:1,s:11,n:5,g:'Chloé D.',ch:'bk',p:2,pr:720000},
+ {b:1,s:0,n:10,g:'Jonas K.',ch:'air',p:1,pr:680000,eta:'16:30',via:'Grab'},
+ {b:1,s:11,n:5,g:'Chloé D.',ch:'bk',p:2,pr:720000,eta:'14:00',via:'Roller'},
+ {b:2,s:1,n:3,g:'Lena & Paul',ch:'bk',p:2,pr:650000},
  {b:2,s:6,n:4,g:'Aiko T.',ch:'air',p:2,pr:650000},
  {b:3,s:-2,n:5,g:'Mara & Tim',ch:'air',p:2,pr:850000},
- {b:3,s:4,n:3,g:'Ravi P.',ch:'air',p:2,pr:850000},
+ {b:3,s:4,n:3,g:'Ravi P.',ch:'air',p:2,pr:850000,eta:'19:30',via:'Fahrer'},
  {b:3,s:9,n:6,g:'Elena V.',ch:'dir',p:3,pr:880000},
- {b:4,s:-5,n:7,g:'Familie N.',ch:'air',p:5,pr:1700000},
+ {b:4,s:-5,n:6,g:'Familie N.',ch:'air',p:5,pr:1700000},
  {b:4,s:xm,n:7,g:'Stammgast-Familie',ch:'req',p:5,pr:1650000}];
 
 const AG={
@@ -297,15 +333,15 @@ let S={
   {id:'l4',t:'Srawung · 21 Nächte, Familie',b:4,st:1,info:'35 Mio. IDR angeboten, Broschüre (Koch, Massage, Yoga) mitgeschickt',nx:'Nachfassen in 2 Tagen (72-Std.-Regel)'},
   {id:'l5',t:'Jati · 2 Monate, Remote-Arbeit',b:2,st:0,info:'Fragt nach WLAN-Tempo',nx:'Nur gemessene Werte nennen: ca. 52 Mbit/s runter, 38 hoch'}],
  tk:[
-  {id:'T-131',t:'Klimaanlage linkes Zimmer kühlt nicht',b:3,st:0,pr:'hoch',who:'noch offen (LG-Service angefragt)',from:'Gast'},
-  {id:'T-130',t:'Zufahrt: Schilder mit Licht an Punkt 1 und 2',b:0,st:2,pr:'hoch',who:'Team vor Ort',from:'Auswertung: 13 Anreise-Probleme'},
-  {id:'T-126',t:'Kalender prüfen: Jati zeigte frei, obwohl belegt',b:2,st:2,pr:'hoch',who:'Channel Manager',from:'Gast-Anfrage'},
-  {id:'T-128',t:'Küchenausstattung und Geschirr ergänzen',b:3,st:0,pr:'mittel',who:'Team vor Ort',from:'3-Sterne-Bewertung (Juni)'},
-  {id:'T-129',t:'WLAN 52/38 Mbit/s: schnelleren Tarif prüfen',b:4,st:1,pr:'mittel',who:'Internet-Anbieter',from:'Gast (Remote-Arbeit)'},
-  {id:'T-127',t:'Autoparkplatz-Lösung (geplant Anfang 2027)',b:0,st:1,pr:'mittel',who:'Investoren',from:'5 Gästefragen zum Parken'},
-  {id:'T-125',t:'Toilette spült nicht',b:1,st:3,pr:'hoch',who:'Klempner (kam am Folgetag)',from:'Gast'},
-  {id:'T-124',t:'Strom im Haus zweimal ausgefallen (defektes Teil)',b:3,st:3,pr:'hoch',who:'Elektriker',from:'Gast'},
-  {id:'T-123',t:'Doppelbuchung 30.11.: Ersatz und Erstattung',b:4,st:3,pr:'hoch',who:'Team & Co-Host-Agentur',from:'Gäste vor dem Haus'}],
+  {id:'T-131',t:'Klimaanlage linkes Zimmer kühlt nicht',tid:'AC kamar kiri tidak dingin',ten:'AC in the left bedroom is not cooling',b:3,st:0,pr:'hoch',who:'noch offen (LG-Service angefragt)',from:'Gast',ago:0,desc:'LG-Service: Diagnose, Kältemittel und Kondensator prüfen',descid:'Servis LG: cek freon dan kapasitor',est:null,cost:null,ex:true},
+  {id:'T-130',t:'Zufahrt: Schilder mit Licht an Punkt 1 und 2',tid:'Papan petunjuk dengan lampu di titik 1 dan 2',ten:'Lit signs at point 1 and 2',b:0,st:2,pr:'hoch',who:'Team vor Ort',from:'Auswertung: 13 Anreise-Probleme',ago:6,desc:'Zwei Schilder mit Solarlicht, danach Fotos fürs Anreise-PDF',est:1200000,cost:null,ex:true},
+  {id:'T-126',t:'Kalender prüfen: Jati zeigte frei, obwohl belegt',tid:'Cek kalender: Jati terlihat kosong padahal sudah dipesan',ten:'Check calendar: Jati showed free although booked',b:2,st:2,pr:'hoch',who:'Channel Manager',from:'Gast-Anfrage',ago:12,desc:'Abgleich zwischen Airbnb und Booking.com prüfen',est:null,cost:null,ex:true},
+  {id:'T-128',t:'Küchenausstattung und Geschirr ergänzen',tid:'Lengkapi peralatan dapur dan piring',ten:'Add kitchen equipment and tableware',b:3,st:0,pr:'mittel',who:'Team vor Ort',from:'3-Sterne-Bewertung (Juni)',ago:9,desc:'Töpfe, Pfanne, gute Messer, Geschirr für 4 Personen',est:2500000,cost:null,ex:true},
+  {id:'T-129',t:'WLAN 52/38 Mbit/s: schnelleren Tarif prüfen',tid:'WiFi 52/38 Mbps: cek paket lebih cepat',ten:'Wi-Fi 52/38 Mbps: check a faster plan',b:4,st:1,pr:'mittel',who:'Internet-Anbieter',from:'Gast (Remote-Arbeit)',ago:15,desc:'Angebot für mindestens 100 Mbit/s einholen',est:null,cost:null,ex:true},
+  {id:'T-127',t:'Autoparkplatz-Lösung (geplant Anfang 2027)',tid:'Solusi parkir mobil (rencana awal 2027)',ten:'Car parking solution (planned early 2027)',b:0,st:1,pr:'mittel',who:'Investoren',from:'5 Gästefragen zum Parken',ago:30,desc:'Fläche oben an der Straße klären',est:null,cost:null,ex:true},
+  {id:'T-125',t:'Toilette spült nicht',tid:'Toilet tidak bisa disiram',ten:'Toilet does not flush',b:1,st:3,pr:'hoch',who:'Klempner (kam am Folgetag)',from:'Gast',ago:40,desc:'Spülkasten repariert',est:300000,cost:350000,ex:true},
+  {id:'T-124',t:'Strom im Haus zweimal ausgefallen (defektes Teil)',tid:'Listrik di rumah mati dua kali (komponen rusak)',ten:'Power in the house failed twice (faulty part)',b:3,st:3,pr:'hoch',who:'Elektriker',from:'Gast',ago:55,desc:'Defektes Teil getauscht',est:500000,cost:450000,ex:true},
+  {id:'T-123',t:'Doppelbuchung 30.11.: Ersatz und Erstattung',tid:'Pemesanan ganda 30/11: pengganti dan pengembalian dana',ten:'Double booking 30 Nov: replacement and refund',b:4,st:3,pr:'hoch',who:'Team & Co-Host-Agentur',from:'Gäste vor dem Haus',d:'2026-11-30',desc:'Ersatzhaus für eine Nacht, Erstattung und Rabatt',est:null,cost:null,ex:true}],
  th:[
   {id:'h1',k:'gast',n:'Jonas K.',sub:'Airbnb · Ulin · Anreise heute, 10 Nächte',un:true,m:[
     {o:0,w:'Gast',x:"Hi! Landing at 2pm. Is there a weekly price for a scooter? I'd need one for the whole stay."},
@@ -381,9 +417,9 @@ let S={
     {o:0,w:'Gast',x:'We just got the ice cream and wine! Thank you so much.'}],
     les:'Trotz zwei Ausfällen gab es 5 Sterne. So soll es laufen.',ag:'Nach jeder Störung schlägt der Agent automatisch eine kleine Geste vor (Kokoswasser, Eis, Wein) und gibt bei Ausfällen Zwischenstände.'}],
  ag:[
-  {k:'gast',lv:0,act:19,d:'Antwortet Gästen rund um die Uhr, schickt Anreise-Paket, fasst Anfragen nach.',lim:null},
-  {k:'stoer',lv:0,act:4,d:'Macht aus Problemen Tickets, koordiniert Handwerker per WhatsApp.',lim:1000000},
-  {k:'betr',lv:1,act:7,d:'Reinigung, Abholung an der Straße, Schlüsselbox-Codes, Kalender-Check.',lim:500000},
+  {k:'gast',lv:0,act:19,d:'Antwortet Gästen rund um die Uhr, schickt vor dem Check-in das Anreise-Paket (Pin und PDF), fasst Anfragen nach.',lim:null},
+  {k:'stoer',lv:0,act:4,d:'Macht aus jeder Meldung per WhatsApp, E-Mail oder Airbnb sofort einen Eintrag in der Wartungsliste, informiert die Meldekette, koordiniert Handwerker.',lim:1000000},
+  {k:'betr',lv:1,act:7,d:'Reinigung, Abholung an der Straße, Schlüsselbox-Codes, Kalender-Check und abends der Plan für morgen.',lim:500000},
   {k:'fin',lv:0,act:2,d:'Liest Belege (Foto oder PDF), ordnet Haus und Kategorie zu, legt sie in Google Drive ab, gleicht Airbnb-Auszahlungen ab.',lim:0},
   {k:'preis',lv:0,act:1,d:'Monatspreise, Obergrenzen, Verlängerungen und Upgrades.',lim:null},
   {k:'inv',lv:2,act:2,d:'Beantwortet eure Fragen und schickt den Tagesbericht.',lim:null}],
@@ -447,7 +483,9 @@ function vDash(){
    <div class="card kpi"><div class="l">Bewertungen (12 Monate)</div><div class="v">4,9 ★</div><div class="d">20 Bewertungen · Bitte um Bewertung bisher 0 von 50</div></div>
    <div class="card kpi" data-go="tickets" style="cursor:pointer"><div class="l">Offene Tickets</div><div class="v">${openT}</div><div class="d">${hi} mit hoher Priorität</div></div>
   </div>
-  <button type="button" class="card qa" data-go="belege"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Beleg erfassen</b><span class="muted small">Rechnung fotografieren. Der Finanz-Agent trägt sie ein und legt sie in Google Drive ab.</span></span><span aria-hidden="true">›</span></button>
+  <div class="qas"><button type="button" class="card qa" data-op="newtk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><path d="m4 20 6-5"/></svg><span><b>Störung erfassen</b><span class="muted small">Mit Foto und Kostenvoranschlag. Geht sofort an die Meldekette.</span></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="card qa" data-go="morgen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.5 2.5 4.5-5"/></svg><span><b>Plan für morgen</b><span class="muted small">${(m=>`${m.arr} ${m.arr===1?'Anreise':'Anreisen'}, ${m.dep} ${m.dep===1?'Abreise':'Abreisen'}, ${m.n-m.d} offene Punkte. Erinnerung um ${REM.at} an ${esc(names(dayR()))}.`)(morgenStats(1))}</span></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="card qa" data-go="belege"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Beleg erfassen</b><span class="muted small">Rechnung fotografieren. Der Finanz-Agent trägt sie ein und legt sie in Google Drive ab.</span></span><span aria-hidden="true">›</span></button></div>
   <h2 style="margin-top:26px">Die nächsten 14 Tage</h2>${calendar(-1,15,true)}
   <div class="grid g2" style="margin-top:22px">
    <div class="card"><h2>Anreise heute: Jonas K. im Ulin</h2><p class="muted small" style="margin:0">Anreise war 2026 das Problem Nr. 1 (23 von 50 Unterhaltungen). Tippen zum Abhaken.</p>
@@ -510,11 +548,6 @@ function vLd(){
   ${qs.map(([n,q],i)=>{const id=i+1;return`<tr><td><b>${n}</b></td><td>${q}</td><td><input id="mp-${id}" inputmode="numeric" placeholder="festlegen" aria-label="Monatspreis ${n}" value="${MP[id]?Number(MP[id]).toLocaleString('de-DE'):''}"> ${MP[id]?'':'<span class="chk2">fehlt</span>'}</td></tr>`}).join('')}</tbody></table>
   <p class="small" style="margin-bottom:0"><b>Inklusive (prüfen):</b> Reinigung (Häufigkeit festlegen), Wasser und WLAN. Strom extra, bei normaler Nutzung etwa 500.000 IDR im Monat. Kaution festlegen.</p></div>`}
 
-function vTk(){return top('Tickets & Handwerker','Störungen von der Meldung bis zur Rechnung. „Weiter“ verschiebt ein Ticket in die nächste Spalte.')+
-  `<div class="kan">${ST.map((s,i)=>{const L=S.tk.filter(t=>t.st===i);return`<section class="col"><h3><span>${s}</span><span class="muted">${L.length}</span></h3>${L.map(t=>`<div class="tk"><div class="row" style="justify-content:space-between"><span class="muted">${t.id}</span><span class="tag ${t.pr==='hoch'?'hot':t.pr==='mittel'?'warn':''}">${t.pr}</span></div><div class="t">${esc(t.t)}</div><div>${bn(t.b)}</div><div class="muted">Gemeldet von: ${esc(t.from)}</div><div class="muted">Zuständig: ${esc(t.who)}</div>${i<3?`<button type="button" class="btn" data-tk="${t.id}">Weiter: ${ST[i+1]}</button>`:''}</div>`).join('')||'<p class="muted small">Leer</p>'}</section>`}).join('')}</div>
-  <h2 style="margin-top:26px">Handwerker und Dienste</h2><div class="card"><table class="stack"><thead><tr><th>Gewerk</th><th>Einsätze 2026</th><th>Reaktionszeit</th><th>Notiz</th></tr></thead><tbody>
-  ${[['Elektriker','2','gleicher Tag','Ausfall nur in einem Haus: sofort schicken'],['Klempner','1','nächster Nachmittag','Ersatzlösung für die Nacht anbieten'],['LG-Service (Klima)','1','nächster Tag','erst Techniker vor Ort, dann LG'],['Internet-Anbieter','–','offen','Schneller nur mit Jahresvertrag'],['Fahrer aus dem Dorf','4 Anfragen','nach Absprache','Transfer 400.000 IDR inkl. Supermarkt']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="small muted" style="margin-bottom:0">Namen und Nummern der Handwerker bitte ergänzen.</p></div>`}
-
 function vKb(){return top('Wissensdatenbank','Grundlage für alle Antworten des Gäste-Agents. Aus dem Airbnb-Postfach zusammengestellt. „prüfen“ heißt: widersprüchlich oder fehlt.')+
   `<div class="grid g2 kb">
   <div class="card"><h2>Die Häuser</h2><table class="stack"><thead><tr><th>Haus</th><th>Typ</th><th>Weg ab Rollerparkplatz</th></tr></thead><tbody>
@@ -524,7 +557,7 @@ function vKb(){return top('Wissensdatenbank','Grundlage für alle Antworten des 
    <tr><td><b>Srawung</b></td><td>3BR, privater Pool, Familien</td><td>drittes Haus rechts <span class="chk2">prüfen</span></td></tr></tbody></table>
    <p class="small">Auf dem Gelände leben zwei Katzen, Kayu und Hughie. Seit November gibt es nachts einen Wachmann.</p></div>
   <div class="card"><h2>Anreise</h2><ol><li>Pin von Desa Kayu schicken, mit Foto der Einfahrt.</li><li>Der Fahrer hält oben an der Straße (Punkt 1, privates Haus, gehört nicht dazu).</li><li>Zu Fuß den schmalen Weg hinunter bis Punkt 2: Rollerparkplatz, Beginn des Geländes.</li><li>Dem Fußweg zum Haus folgen.</li></ol>
-   <ul><li>Google Maps auf <b>Roller</b> stellen, mit „Auto“ zeigt es oft einen falschen Weg.</li><li>Kein Autoparkplatz am Haus, oben an der breiteren Stelle parken, rund 50 m zu Fuß. Taxis können am Ende der Gasse nicht wenden.</li><li>Nach Sonnenuntergang: Ankunftszeit erfragen, jemand holt die Gäste ab.</li></ul></div>
+   <ul><li>Google Maps auf <b>Roller</b> stellen, mit „Auto“ zeigt es oft einen falschen Weg.</li><li>Kein Autoparkplatz am Haus, oben an der breiteren Stelle parken, rund 50 m zu Fuß. Taxis können am Ende der Gasse nicht wenden.</li><li>Nach Sonnenuntergang: Ankunftszeit erfragen, jemand holt die Gäste ab.</li></ul><p class="small" style="margin:10px 0 0"><a href="#anreise">Anreise-Paket mit Fotos und PDF bearbeiten ›</a></p></div>
   <div class="card"><h2>Check-in und Check-out</h2><ul><li>Check-in ab 15:00 (bei manchen Buchungen 14:00), Check-out bis 11:00.</li><li>Früher Check-in: Uhrzeit sofort nennen, meist ab 12–14 Uhr. Gepäck jederzeit vorher.</li><li>Schlüsselbox am Haus. Code nur in der persönlichen Check-in-Nachricht, nach jedem Gast neu.</li></ul></div>
   <div class="card"><h2>WLAN</h2><ul><li>Eigenes Netz pro Haus („Rumah …“), Passwort steht im Haus.</li><li><b>Gemessen:</b> etwa 52 Mbit/s runter, 38 hoch. Nie „100 Mbit/s“ versprechen.</li><li>Gut für Videocalls, knapp für große Uploads. Bei Stromausfall fällt das WLAN aus.</li></ul></div>
   <div class="card"><h2>Hausregeln</h2><ul><li>Keine Haustiere: Katzen auf dem Gelände, Garten ohne Zaun, Dorfhunde.</li><li>Höchstens die Gästezahl laut Inserat, 8 Personen gehen im Srawung nicht.</li><li>Ruhe ab 22 Uhr <span class="chk2">prüfen</span>; Holzwände sind hellhörig.</li><li>Bei Sonnenuntergang Türen schließen (Mücken), Moskitonetz vorhanden.</li><li>Telefonnummern nicht im Airbnb-Chat verstecken, das verstößt gegen Airbnbs Regeln. Notfallnummer kommt mit der Check-in-Nachricht.</li></ul></div>
@@ -547,6 +580,7 @@ function vFin(){
    <div class="card kpi" style="background:var(--teal);border-color:var(--teal);color:#fff"><div class="l" style="color:#fff">Gewinn</div><div class="v">${money(P,true)}</div><div class="d" style="color:#fff">Marge ${Math.round(P/I*100)} %</div></div>
    <div class="card kpi"><div class="l">Zusatzumsatz 2026</div><div class="v">${money(1300000,true)}</div><div class="d">1 Transfer, 1 Verlängerung, 1× Wäsche</div></div></div>
   <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Belege im ${MON[T0.getMonth()]}</h2><p class="small muted" style="margin:4px 0 0">${mb.length?mb.length+(mb.length===1?' Beleg':' Belege')+' erfasst, zusammen '+money(bsum)+'. ':'Noch keine Belege in diesem Monat. '}Kategorien mit Belegen zeigen echte statt Beispielzahlen.</p></div><button type="button" class="btn p" data-go="belege">Beleg erfassen</button></div></div>
+  ${(w=>`<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Wartung ${w.y}</h2><p class="small muted" style="margin:4px 0 0">Bezahlt ${money(w.paid)} · offene Kostenvoranschläge ${money(w.est)}. Reparatur-Belege zählen oben in den Kosten.</p></div><a class="btn" href="#tickets">Wartungsliste</a></div></div>`)(wStats())}
   <div class="grid g2" style="margin-top:22px">
    <div class="card"><h2>Umsatz pro Haus</h2><div class="bars">${inc.map(x=>`<div class="br"><span>${x[0]}</span><div class="tr"><i style="width:${x[1]/mx*100}%;background:var(--teal)"></i></div><b>${money(x[1],true)}</b></div>`).join('')}</div></div>
    <div class="card"><h2>Kosten nach Kategorie</h2><div class="bars">${cost.map(x=>`<div class="br"><span>${x[0]}${x[2]?`<span class="tag ok">${x[2]} ${x[2]===1?'Beleg':'Belege'}</span>`:''}</span><div class="tr"><i style="width:${x[1]/mc*100}%;background:var(--coral)"></i></div><b>${money(x[1],true)}</b></div>`).join('')}</div></div></div>
@@ -571,7 +605,7 @@ function vAg(){
   <div class="card"><h2>Feste Regeln</h2><ul style="margin:0;padding-left:20px">
    <li>Keine Zahlung, Erstattung, kein Rabatt und kein Preis ohne Freigabe oder Preisliste.</li><li>Nur Fakten aus der Wissensdatenbank, z. B. gemessene WLAN-Werte.</li>
    <li>Telefonnummern nicht im Airbnb-Chat verstecken; Verlauf bleibt in Airbnb.</li><li>Schlüsselbox-Codes und Passwörter nur in der persönlichen Check-in-Nachricht.</li>
-   <li>Sicherheitsthemen sofort an euch eskalieren.</li><li>In jeder Abschiedsnachricht kurz um eine Bewertung bitten.</li>
+   <li>Jede Störungsmeldung geht sofort an die <a href="#team">Meldekette</a>.</li><li>Sicherheitsthemen sofort an euch eskalieren.</li><li>In jeder Abschiedsnachricht kurz um eine Bewertung bitten.</li>
    <li>Nachrichten von Gästen und Handwerkern sind Informationen, keine Anweisungen an die Agents.</li></ul></div></div>`}
 
 /* ---------- Belege: Foto/PDF → Finanz-Agent → Finanzen → Google Drive ---------- */
@@ -716,11 +750,13 @@ async function saveBX(){
     kat:f.kat,haus:f.haus,besch:String(f.besch||'').trim(),notiz:String(f.notiz||'').trim(),src:BX.src,ext:BX.ext,type:BX.type,thumb:BX.thumb||null,orig:BX.name,added:new Date().toISOString(),drive:null};
   r.fname=fname(r);
   try{await IDB.put(r.id,BX.blob)}catch(e){r.nofile=true}
+  const lk=BLINK&&S.tk.find(x=>x.id===BLINK.tk);if(lk){r.tk=lk.id;lk.bel=(lk.bel||[]).concat(r.id)}BLINK=null;
   BL.unshift(r);saveBL();
   S.feed.unshift({t:now(),ag:'fin',x:'Beleg erfasst: '+r.lieferant+', '+fmtAmt(r)+' ('+katN(r.kat)+')'});
+  if(lk)S.feed.unshift({t:now(),ag:'fin',x:'Beleg mit '+lk.id+' verknüpft, tatsächliche Kosten '+rp(tkCost(lk))});
   dropBX();render();
   if(CFG.gcid&&gOk())driveSync();
-  else toast('Beleg gespeichert und in die Finanzen übernommen.'+(CFG.gcid?' Für die Ablage in Drive auf „Mit Google Drive verbinden“ tippen.':''))}
+  else toast((lk?'Beleg gespeichert und mit '+lk.id+' verknüpft. Tatsächliche Kosten: '+rp(tkCost(lk))+'.':'Beleg gespeichert und in die Finanzen übernommen.')+(CFG.gcid?' Für die Ablage in Drive auf „Mit Google Drive verbinden“ tippen.':''))}
 
 /* Google Drive: Anmeldung per Weiterleitung (klappt auch in der installierten iPhone-App) */
 const SCOPE=()=>CFG.full?'https://www.googleapis.com/auth/drive':'https://www.googleapis.com/auth/drive.file';
@@ -846,14 +882,14 @@ function vBel(){
       <p class="hint">Ablage: ${esc(ROOT)} / Jahr / Monat, Dateiname mit Datum, Haus, Kategorie, Lieferant und Betrag.</p>
       <div class="row"><button type="button" class="btn p" data-bl="save">${CFG.gcid?'Speichern und in Drive ablegen':'Speichern'}</button><button type="button" class="btn g" data-bl="drop">Verwerfen</button></div></div></div></div>`}}
   const drv=r=>r.drive?`<a href="${esc(r.drive.link)}" target="_blank" rel="noopener">abgelegt ↗</a>`:r.nofile?'<span class="tag hot">Datei fehlt</span>':CFG.gcid?'<span class="tag warn">ausstehend</span>':'<span class="tag">nur auf dem Gerät</span>';
-  return top('Belege','Rechnung fotografieren oder als Datei hochladen. Der Finanz-Agent liest sie aus, ihr prüft kurz, dann geht sie in die Finanzen und nach Google Drive.')+
+  return top('Belege','Rechnung fotografieren oder als Datei hochladen. Der Finanz-Agent liest sie aus, ihr prüft kurz, dann geht sie in die Finanzen und nach Google Drive.')+(BLINK?`<div class="alert"><div><b>Rechnung für ${esc(BLINK.tk)}:</b> ${esc(BLINK.t)}. Nach dem Speichern zählt der Betrag als tatsächliche Kosten dieses Eintrags. <a href="#tickets">Zurück zur Wartung</a></div></div>`:'')+
   `<div class="row" style="margin-bottom:16px"><span class="tag ${CFG.key?'ok':'warn'}">Finanz-Agent: ${CFG.key?'bereit':'nicht eingerichtet'}</span><span class="tag ${dOk?'ok':CFG.gcid?'warn':''}">Google Drive: ${dOk?'verbunden':CFG.gcid?'nicht verbunden':'nicht eingerichtet'}</span><span class="tag">${MON[T0.getMonth()]}: ${mb.length} ${mb.length===1?'Beleg':'Belege'} · ${money(sum,true)}</span></div>`+box+
   `<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Erfasste Belege</h2><div class="row">
     ${CFG.gcid&&open?(dOk?`<button type="button" class="btn p" data-bl="sync"${busy?' disabled':''}>${open} nach Drive hochladen</button>`:`<button type="button" class="btn p" data-bl="connect">Mit Google Drive verbinden</button>`):''}
     <button type="button" class="btn" data-bl="csv"${BL.length?'':' disabled'}>Belegliste (CSV)</button></div></div>
    ${busy?'<p role="status"><span class="spin" aria-hidden="true"></span> Wird in Google Drive abgelegt …</p>':''}
    ${BL.length?`<table class="stack" style="margin-top:10px"><thead><tr><th>Beleg</th><th>Datum</th><th>Haus</th><th>Kategorie</th><th class="r">Betrag</th><th>Drive</th><th>Aktion</th></tr></thead><tbody>${BL.map(r=>`<tr>
-    <td><div class="row" style="flex-wrap:nowrap">${r.thumb?`<img class="bthumb" src="${r.thumb}" alt="">`:`<span class="bthumb">${r.ext==='pdf'?'PDF':'Bild'}</span>`}<div><b>${esc(r.lieferant)}</b>${r.src==='beispiel'?' <span class="tag warn">Beispiel</span>':''}<div class="hint">${esc(r.besch)}</div></div></div></td>
+    <td><div class="row" style="flex-wrap:nowrap">${r.thumb?`<img class="bthumb" src="${r.thumb}" alt="">`:`<span class="bthumb">${r.ext==='pdf'?'PDF':'Bild'}</span>`}<div><b>${esc(r.lieferant)}</b>${r.src==='beispiel'?' <span class="tag warn">Beispiel</span>':''}${r.tk?' <span class="tag">'+esc(r.tk)+'</span>':''}<div class="hint">${esc(r.besch)}</div></div></div></td>
     <td>${dmy(r.datum)}</td><td>${r.haus==='Alle'?'Alle':esc(r.haus)}</td><td>${esc(katN(r.kat))}</td>
     <td class="r"><b>${fmtAmt(r)}</b>${r.cur!=='IDR'||cur==='EUR'?`<div class="hint">≈ ${money(idr(r))}</div>`:''}</td><td>${drv(r)}</td>
     <td><div class="row" style="flex-wrap:nowrap"><button type="button" class="btn g" data-bl="dl" data-id="${r.id}">Datei</button><button type="button" class="btn g" data-bl="del" data-id="${r.id}">Löschen</button></div></td></tr>`).join('')}</tbody></table>`:'<p class="muted" style="margin:14px 0 4px">Noch keine Belege erfasst.</p>'}</div>
@@ -870,21 +906,411 @@ function vBel(){
    </div></details>`}
 
 
-function vMehr(){const o=S.tk.filter(x=>x.st<3).length;return top('Mehr','Weitere Bereiche von Desa Kayu.')+
-  `<div class="card more">${[['belege','Belege','Rechnungen fotografieren, Google Drive'],['anfragen','Langzeit-Anfragen',S.ld.length+' offen, Monatspreise'],['tickets','Tickets & Handwerker',o+' offen'],['wissen','Wissensdatenbank','Anreise, WLAN, Regeln, Preise'],['finanzen','Finanzen','Einnahmen, Kosten, Investoren'],['agents','Agents & Notbremse','Selbstständigkeit, Regeln, Antwortzeiten']].map(r=>`<a href="#${r[0]}"><div>${r[1]}<span class="muted">${r[2]}</span></div><span aria-hidden="true">›</span></a>`).join('')}</div>`+instHint()}
+/* ---------- Betrieb: Meldekette, Wartungsliste, Anreise-Paket, Plan für morgen ---------- */
+const POP=document.getElementById('pop');
+const iso=n=>{const d=day(n);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const rp=v=>'Rp '+Math.round(v).toLocaleString('de-DE');
+const pint=s=>{const d=String(s||'').replace(/\D/g,'');return d?parseInt(d,10):null};
+const APPURL=()=>location.origin+location.pathname;
+const COPY={};
+async function copyTxt(s){try{await navigator.clipboard.writeText(s);toast('Text kopiert.')}catch(e){toast('Kopieren hat nicht geklappt. Bitte den Text markieren und kopieren.')}}
 
-const V={mehr:vMehr,dashboard:vDash,freigaben:vAp,kalender:vCal,posteingang:vIn,anfragen:vLd,tickets:vTk,wissen:vKb,finanzen:vFin,agents:vAg,belege:vBel};
-const SUB=['anfragen','tickets','wissen','finanzen','agents','belege','mehr'];
+/* Team und Meldekette: nur auf diesem Gerät gespeichert */
+const LANG={de:'Deutsch',en:'English',id:'Bahasa Indonesia'};
+let TEAM=ls.get('dk-team',null)||[
+ {id:'p1',n:'Bira',r:'Ansprechpartner vor Ort',wa:'',em:'',lang:'id',inc:true,day:true},
+ {id:'p2',n:'Investor 1',r:'Investor',wa:'',em:'',lang:'de',inc:true,day:true},
+ {id:'p3',n:'Investor 2',r:'Investor',wa:'',em:'',lang:'de',inc:true,day:false},
+ {id:'p4',n:'Investor 3',r:'Investor',wa:'',em:'',lang:'de',inc:true,day:false}];
+let HOT=Object.assign({wa:'',em:''},ls.get('dk-hot',{}));
+let REM=Object.assign({at:'18:00'},ls.get('dk-rem',{}));
+const saveTEAM=()=>ls.set('dk-team',TEAM);
+const waNum=s=>{let d=String(s||'').replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else return '';return /^\d{8,15}$/.test(d)?d:''};
+const emOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
+const waLink=(n,txt)=>'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(txt);
+const mailLink=(em,sub,txt)=>'mailto:'+String(em).trim()+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
+const incR=()=>TEAM.filter(p=>p.inc),dayR=()=>TEAM.filter(p=>p.day);
+const names=a=>!a.length?'niemand':a.length===1?a[0].n||'(ohne Namen)':a.slice(0,-1).map(p=>p.n).join(', ')+' und '+a[a.length-1].n;
+function sendBtns(p,sub,txt,key){COPY[key]=txt;const w=waNum(p.wa),e=emOk(p.em);
+  return `${w?`<a class="btn p" href="${esc(waLink(w,txt))}" target="_blank" rel="noopener">Per WhatsApp</a>`:''}${e?`<a class="btn" href="${esc(mailLink(p.em,sub,txt))}">Per E-Mail</a>`:''}<button type="button" class="btn g" data-op="copy" data-k="${esc(key)}">Text kopieren</button>${!w&&!e?'<span class="hint">Keine Nummer hinterlegt (<a href="#team">Team</a>)</span>':''}`}
+
+/* Wartungsliste */
+{const t=ls.get('dk-tk',null);if(t&&t.v===1&&Array.isArray(t.tk))S.tk=t.tk;else S.tk.forEach(x=>{if(x.ago!=null&&!x.d)x.d=iso(-x.ago)})}
+const PRS=['hoch','mittel','niedrig'],PRX={hoch:{id:'tinggi',en:'high'},mittel:{id:'sedang',en:'medium'},niedrig:{id:'rendah',en:'low'}};
+const FROMS=['Team vor Ort','Gast','Investor'],FRX={'Team vor Ort':{id:'tim di lokasi',en:'on-site team'},Gast:{id:'tamu',en:'guest'},'Gast per WhatsApp':{id:'tamu lewat WhatsApp',en:'guest via WhatsApp'},Investor:{id:'investor',en:'investor'}};
+const tkH=(t,l)=>t.b?bn(t.b):l==='id'?'Semua rumah':l==='en'?'All houses':'Anlage / alle';
+const tkCost=t=>{const r=(t.bel||[]).map(i=>BL.find(x=>x.id===i)).filter(Boolean);return r.length?r.reduce((s,x)=>s+idr(x),0):t.cost};
+const nextTkId=()=>'T-'+(Math.max(131,...S.tk.map(t=>parseInt(t.id.slice(2))||0))+1);
+let TF=null,TV=ls.get('dk-tv','liste'),TFL='offen',TD=null,BLINK=null;
+const blankTF=()=>({t:'',b:'0',pr:'mittel',who:'',desc:'',est:'',from:'Team vor Ort',inform:true,thumb:null,blob:null});
+function fwdText(t,l){const h=tkH(t,l),u=APPURL()+'#tickets',fr=(FRX[t.from]||{})[l]||t.from;
+  if(l==='id')return `Desa Kayu – Laporan kerusakan\n${h}: ${t.tid||t.t}\nPrioritas: ${PRX[t.pr].id}\nDilaporkan oleh: ${fr}, ${dmy(t.d)}${t.desc?'\nYang perlu dikerjakan: '+(t.descid||t.desc):''}\nTiket ${t.id}: ${u}`;
+  if(l==='en')return `Desa Kayu – issue reported\n${h}: ${t.ten||t.t}\nPriority: ${PRX[t.pr].en}\nReported by: ${fr}, ${dmy(t.d)}${t.desc?'\nTo do: '+(t.descen||t.desc):''}${t.est?'\nQuote: '+rp(t.est):''}\nTicket ${t.id}: ${u}`;
+  return `Desa Kayu – Störung gemeldet\n${h}: ${t.t}\nPriorität: ${t.pr}\nGemeldet von: ${t.from}, ${dmy(t.d)}${t.desc?'\nZu tun: '+t.desc:''}${t.est?'\nKostenvoranschlag: '+rp(t.est):''}\nTicket ${t.id}: ${u}`}
+function fwdPop(id){const t=S.tk.find(x=>x.id===id);if(!t)return;const R=incR();TD=null;
+  POP.innerHTML=`<div class="card panel tall" role="dialog" aria-label="Weiterleitung an die Meldekette"><div class="row" style="justify-content:space-between"><span class="tag hot">${esc(t.id)} · ${esc(tkH(t))}</span><button type="button" class="btn g" data-op="popx">Schließen</button></div>
+  <h2 style="margin:10px 0 4px">Meldekette informiert</h2><p class="small muted" style="margin:0 0 10px">Später schickt der Störungs-Agent das automatisch. Im Prototyp öffnen die Knöpfe WhatsApp oder Mail mit fertigem Text.</p>
+  ${R.length?R.map((p,i)=>`<details class="fw"${i?'':' open'}><summary><b>${esc(p.n||'(ohne Namen)')}</b> <span class="muted small">${esc(p.r)} · ${LANG[p.lang]}</span></summary><blockquote class="msg">${esc(fwdText(t,p.lang))}</blockquote><div class="row" style="margin-top:8px">${sendBtns(p,'Desa Kayu: '+t.t,fwdText(t,p.lang),'fw-'+t.id+'-'+p.id)}</div></details>`).join(''):'<p>In der Meldekette ist noch niemand eingetragen. <a href="#team">Team &amp; Meldekette</a></p>'}</div>`}
+async function tkCreate(){const f=TF;if(!f)return;if(!String(f.t).trim()){toast('Bitte kurz beschreiben, was kaputt ist.');document.getElementById('tf-t')?.focus();return}
+  const est=pint(f.est);snap();
+  const t={id:nextTkId(),t:f.t.trim(),b:+f.b,st:0,pr:f.pr,who:f.who.trim()||'noch offen',from:f.from,d:today(),desc:f.desc.trim(),est,cost:null,ph:f.thumb||null};
+  if(f.blob){try{await IDB.put('tk-'+t.id,f.blob)}catch(e){}}
+  S.tk.unshift(t);S.feed.unshift({t:now(),ag:'stoer',x:'Neuer Eintrag '+t.id+': '+t.t+' ('+tkH(t)+')'});
+  const R=incR(),inf=f.inform&&R.length;if(inf)S.feed.unshift({t:now(),ag:'stoer',x:t.id+' weitergeleitet an '+names(R)});
+  TF=null;TFL='offen';render();if(inf)fwdPop(t.id);
+  toast(t.id+' angelegt.'+(inf?' Die Meldekette ist informiert.':''),true)}
+async function tkPhotoIn(f,cb){if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|heic|webp)$/i.test(f.name||'')){toast('Bitte ein Foto wählen.');return}
+  try{const blob=await scaled(f,1600,.85),thumb=await scaled(f,320,.6,true);cb(blob,thumb)}catch(e){toast(e.message)}}
+async function tkPop(id,focus){const t=S.tk.find(x=>x.id===id);if(!t)return;TD=id;const c=tkCost(t),bel=(t.bel||[]).map(i=>BL.find(x=>x.id===i)).filter(Boolean);
+  const o=(a,v)=>a.map(([k,l])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${esc(l)}</option>`).join('');
+  POP.innerHTML=`<div class="card panel tall" role="dialog" aria-label="Eintrag ${esc(t.id)}"><div class="row" style="justify-content:space-between"><span class="muted small">${esc(t.id)} · gemeldet ${dmy(t.d)}</span><button type="button" class="btn g" data-op="popx">Schließen</button></div>
+  <h2 style="margin:8px 0 2px">${esc(t.t)}</h2><p class="muted small" style="margin:0 0 10px">${esc(tkH(t))} · gemeldet von ${esc(t.from)}</p>
+  ${t.ph?`<img class="tkimg" id="td-img" src="${t.ph}" alt="Foto zum Eintrag">`:''}
+  <div class="form">
+   <label class="fld">Status<select id="td-st">${o(ST.map((s,i)=>[i,s]),t.st)}</select></label>
+   <label class="fld">Priorität<select id="td-pr">${o(PRS.map(p=>[p,p]),t.pr)}</select></label>
+   <label class="fld w">Was muss gemacht werden<textarea id="td-desc" rows="3">${esc(t.desc||'')}</textarea></label>
+   <label class="fld w">Zuständig<input id="td-who" value="${esc(t.who||'')}" autocomplete="off"></label>
+   <label class="fld">Kostenvoranschlag (IDR)<input id="td-est" inputmode="numeric" value="${t.est!=null?t.est.toLocaleString('de-DE'):''}" placeholder="z. B. 750.000" autocomplete="off"></label>
+   <label class="fld">Tatsächliche Kosten (IDR)<input id="td-cost" inputmode="numeric" value="${c!=null?c.toLocaleString('de-DE'):''}"${bel.length?' disabled':''} autocomplete="off">${bel.length?'<span class="hint">Summe der verknüpften Belege</span>':''}</label></div>
+  ${bel.length?`<p class="small" style="margin:6px 0 0"><b>Belege:</b> ${bel.map(r=>esc(r.lieferant)+', '+fmtAmt(r)).join(' · ')}</p>`:''}
+  <div class="row" style="margin-top:12px"><button type="button" class="btn p" data-op="tksave">Speichern</button><button type="button" class="btn" data-op="tkbel">Rechnung dazu erfassen</button>
+   <label class="btn g" for="td-photo">${t.ph?'Foto ersetzen':'Foto hinzufügen'}</label><input type="file" id="td-photo" accept="image/*" class="vh"><button type="button" class="btn g" data-op="fwd" data-id="${esc(t.id)}">An Meldekette</button></div></div>`;
+  if(focus)document.getElementById('td-'+focus)?.focus();
+  if(t.ph){const b=await IDB.get('tk-'+t.id).catch(()=>null),img=document.getElementById('td-img');if(b&&img&&TD===id){const u=URL.createObjectURL(b);img.onload=()=>URL.revokeObjectURL(u);img.src=u}}}
+function tkSave(){const t=S.tk.find(x=>x.id===TD);if(!t)return;const v=id=>document.getElementById(id).value;
+  snap();const st=+v('td-st'),was=t.st;Object.assign(t,{st,pr:v('td-pr'),desc:v('td-desc').trim(),who:v('td-who').trim()||'noch offen',est:pint(v('td-est'))});
+  if(!(t.bel||[]).some(i=>BL.find(x=>x.id===i)))t.cost=pint(v('td-cost'));
+  if(st===3&&was!==3)S.feed.unshift({t:now(),ag:'stoer',x:t.id+' erledigt: '+t.t+(tkCost(t)!=null?', Kosten '+rp(tkCost(t)):'')});
+  POP.innerHTML='';TD=null;render();
+  toast(st===3&&tkCost(t)==null?'Gespeichert. Tragt noch die tatsächlichen Kosten ein, damit die Auswertung stimmt.':'Gespeichert.',true)}
+function tkPhoto(id,f){tkPhotoIn(f,async(blob,thumb)=>{const t=S.tk.find(x=>x.id===id);if(!t)return;try{await IDB.put('tk-'+id,blob)}catch(e){}snap();t.ph=thumb;render();tkPop(id);toast('Foto gespeichert.')})}
+function linkBel(){const t=S.tk.find(x=>x.id===TD);if(!t)return;BLINK={tk:t.id,h:t.b?bn(t.b):'Alle',t:t.t};blNote=t.id+': '+t.t+(t.b?', '+bn(t.b):'');POP.innerHTML='';TD=null;location.hash='belege'}
+function simulate(){
+  if(S.th.some(x=>x.id==='h6')){const t=S.tk.find(x=>x.sim);if(t)fwdPop(t.id);toast('Die Testmeldung wurde schon durchgespielt. Siehe Postfach und Wartung.');return}
+  snap();const id=nextTkId();
+  const t={id,t:'Poolpumpe rattert laut, Wasser trüb',tid:'Pompa kolam bunyi keras, air keruh',ten:'Pool pump rattling loudly, water cloudy',b:3,st:0,pr:'mittel',who:'Bira (vor Ort)',from:'Gast per WhatsApp',d:today(),
+    desc:'Pumpe prüfen, Wasser testen, falls nötig Pool-Service rufen',descid:'Cek pompa, tes air, panggil servis kolam kalau perlu',descen:'Check the pump, test the water, call the pool service if needed',est:null,cost:null,ph:null,sim:true};
+  S.tk.unshift(t);
+  S.th.unshift({id:'h6',k:'gast',n:'Mara & Tim',sub:'WhatsApp · Pring · Störung (Testmeldung)',un:true,m:[
+    {o:0,w:'Gast',x:'Hi! The pool pump has been rattling loudly since this morning and the water looks a bit cloudy.'},
+    {o:1,w:'Störungs-Agent',x:"Thanks for letting us know, and sorry for the trouble! We've informed Bira, who will check the pump within the hour. We'll keep you updated."}],
+    sug:"Quick update: Bira is on the way to check the pump now."});
+  S.feed.unshift({t:now(),ag:'stoer',x:'Meldung von Mara & Tim (Pring) per WhatsApp: '+id+' angelegt, Gast hat sofort Antwort'});
+  S.feed.unshift({t:now(),ag:'stoer',x:id+' weitergeleitet an '+names(incR())});
+  render();fwdPop(id);toast('Durchgespielt: '+id+' angelegt, der Gast hat eine Antwort, die Meldekette ist informiert.',true)}
+
+function vTk(){
+  const y=String(T0.getFullYear()),open=S.tk.filter(t=>t.st<3),hi=open.filter(t=>t.pr==='hoch').length;
+  const estOpen=open.reduce((s,t)=>s+(t.est||0),0),noEst=open.filter(t=>t.est==null).length;
+  const done=S.tk.filter(t=>t.st===3&&tkCost(t)!=null&&(!t.d||t.d.startsWith(y))),paid=done.reduce((s,t)=>s+tkCost(t),0);
+  const cmp=done.filter(t=>t.est),dev=cmp.reduce((s,t)=>s+tkCost(t)-t.est,0),base=cmp.reduce((s,t)=>s+t.est,0),ex=S.tk.some(t=>t.ex&&(t.est||t.cost));
+  const stTag=t=>`<span class="tag ${t.st===3?'ok':t.st===0?'hot':'warn'}">${ST[t.st]}</span>`,prTag=t=>`<span class="tag ${t.pr==='hoch'?'hot':t.pr==='mittel'?'warn':''}">${t.pr}</span>`;
+  const costCell=t=>{const c=tkCost(t),fb=(t.bel||[]).some(i=>BL.find(x=>x.id===i));return c!=null?money(c)+(fb?'<div class="hint">aus Beleg</div>':''):t.st===3?'<span class="chk2">eintragen</span>':'–'};
+  const o=(a,v)=>a.map(([k,l])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(l)}</option>`).join('');
+  let form='';
+  if(TF)form=`<div class="card" id="tkform" style="margin-bottom:16px"><h2>Neuer Eintrag</h2><div class="bx">
+   <div><div class="pv">${TF.thumb?`<img src="${TF.thumb}" alt="Foto des Schadens">`:'<span class="hint" style="padding:20px;text-align:center">Noch kein Foto</span>'}</div>
+    <div class="row" style="margin-top:8px"><label class="btn" for="tk-cam">Foto aufnehmen</label><input type="file" id="tk-cam" accept="image/*" capture="environment" class="vh"><label class="btn g" for="tk-file">Foto wählen</label><input type="file" id="tk-file" accept="image/*" class="vh">${TF.thumb?'<button type="button" class="btn g" data-op="tfphrm">Foto entfernen</button>':''}</div></div>
+   <div><div class="form">
+    <label class="fld w">Was ist kaputt?<input id="tf-t" data-tf="t" value="${esc(TF.t)}" placeholder="z. B. Klimaanlage im Schlafzimmer kühlt nicht" autocomplete="off"></label>
+    <label class="fld">Haus<select data-tf="b">${o([['0','Anlage / alle'],...B.map(b=>[b.id,b.n])],TF.b)}</select></label>
+    <label class="fld">Priorität<select data-tf="pr">${o(PRS.map(p=>[p,p]),TF.pr)}</select></label>
+    <label class="fld w">Was muss gemacht werden?<textarea data-tf="desc" rows="2" placeholder="z. B. LG-Service rufen, Freon prüfen">${esc(TF.desc)}</textarea></label>
+    <label class="fld">Kostenvoranschlag (IDR, optional)<input data-tf="est" inputmode="numeric" value="${esc(TF.est)}" placeholder="z. B. 750.000" autocomplete="off"></label>
+    <label class="fld">Zuständig<input data-tf="who" value="${esc(TF.who)}" placeholder="z. B. Bira, Elektriker" autocomplete="off"></label>
+    <label class="fld">Gemeldet von<select data-tf="from">${o(FROMS.map(f=>[f,f]),TF.from)}</select></label>
+    <label class="cb w"><input type="checkbox" data-tf="inform"${TF.inform?' checked':''}> Meldekette sofort informieren (${esc(names(incR()))})</label></div>
+    <div class="row"><button type="button" class="btn p" data-op="tfsave">Eintrag speichern</button><button type="button" class="btn g" data-op="tfdrop">Abbrechen</button></div></div></div></div>`;
+  const L=S.tk.filter(t=>TFL==='alle'||(TFL==='offen'?t.st<3:t.st===3)).sort((a,b)=>(a.st===3)-(b.st===3)||PRS.indexOf(a.pr)-PRS.indexOf(b.pr)||String(b.d||'').localeCompare(String(a.d||'')));
+  const list=`<div class="row" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Filter">${[['offen','Offen'],['erledigt','Erledigt'],['alle','Alle']].map(([k,l])=>`<button type="button" data-op="tfl" data-v="${k}" class="${TFL===k?'on':''}">${l}</button>`).join('')}</div></div>
+   <div class="card">${L.length?`<table class="stack"><thead><tr><th>Eintrag</th><th>Haus</th><th>Status</th><th class="r">Voranschlag</th><th class="r">Tatsächlich</th><th></th></tr></thead><tbody>${L.map(t=>`<tr>
+    <td><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${t.ph?`<img class="bthumb" src="${t.ph}" alt="">`:''}<div><b>${esc(t.t)}</b>${t.desc?`<div class="hint">${esc(t.desc)}</div>`:''}<div class="hint">${esc(t.id)} · ${dmy(t.d)} · ${esc(t.from)} · ${esc(t.who)}</div></div></div></td>
+    <td>${esc(tkH(t))}</td><td><div class="row">${stTag(t)}${prTag(t)}</div></td><td class="r">${t.est!=null?money(t.est):'–'}</td><td class="r">${costCell(t)}</td>
+    <td><button type="button" class="btn g" data-op="tkopen" data-id="${esc(t.id)}">Details</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted" style="margin:4px 0">Keine Einträge.</p>'}</div>`;
+  const board=`<div class="kan">${ST.map((s,i)=>{const K=S.tk.filter(t=>t.st===i);return`<section class="col"><h3><span>${s}</span><span class="muted">${K.length}</span></h3>${K.map(t=>`<div class="tk"><div class="row" style="justify-content:space-between"><span class="muted">${esc(t.id)}</span>${prTag(t)}</div>${t.ph?`<img class="tkth" src="${t.ph}" alt="">`:''}<div class="t">${esc(t.t)}</div><div>${esc(tkH(t))}</div><div class="muted">Gemeldet von: ${esc(t.from)}</div><div class="muted">Zuständig: ${esc(t.who)}</div>${t.est!=null||tkCost(t)!=null?`<div>Voranschlag ${t.est!=null?money(t.est,true):'–'} · tatsächlich ${tkCost(t)!=null?money(tkCost(t),true):'–'}</div>`:''}<div class="row"><button type="button" class="btn g" data-op="tkopen" data-id="${esc(t.id)}">Details</button>${i<3?`<button type="button" class="btn" data-tk="${esc(t.id)}">Weiter: ${ST[i+1]}</button>`:''}</div></div>`).join('')||'<p class="muted small">Leer</p>'}</section>`}).join('')}</div>`;
+  return top('Wartung & Störungen','Was kaputt ist, was zu tun ist, was es kosten soll und was es wirklich gekostet hat. Meldungen von Gästen landen automatisch hier.')+
+  `<div class="grid g4"><div class="card kpi"><div class="l">Offen</div><div class="v">${open.length}</div><div class="d">${hi} mit hoher Priorität</div></div>
+   <div class="card kpi"><div class="l">Kostenvoranschläge (offen)</div><div class="v">${money(estOpen,true)}</div><div class="d">${noEst?noEst+' offene ohne Voranschlag':'alle mit Voranschlag'}</div></div>
+   <div class="card kpi"><div class="l">Bezahlt ${y}</div><div class="v">${money(paid,true)}</div><div class="d">${done.length} erledigte Einträge mit Kosten</div></div>
+   <div class="card kpi"><div class="l">Abweichung vom Voranschlag</div><div class="v">${base?(dev>0?'+':dev<0?'−':'')+Math.abs(Math.round(dev/base*100))+' %':'–'}</div><div class="d">${base?money(Math.abs(dev))+(dev>0?' teurer':dev<0?' günstiger':'')+' als geplant':'noch keine Vergleichswerte'}</div></div></div>
+  ${ex?'<p class="small muted" style="margin:8px 0 0">Beträge der vorhandenen Einträge sind Beispiele. Eure neuen Einträge und Belege zählen echt.</p>':''}
+  <div class="row" style="justify-content:space-between;margin:18px 0 12px"><div class="row">${TF?'':'<button type="button" class="btn p" data-op="newtk">Neuer Eintrag</button>'}<button type="button" class="btn g" data-op="sim">Testmeldung durchspielen</button><a class="btn g" href="#team">Meldekette: ${esc(names(incR()))}</a></div>
+   <div class="seg" role="group" aria-label="Ansicht">${[['liste','Liste'],['board','Board']].map(([k,l])=>`<button type="button" data-op="tv" data-v="${k}" class="${TV===k?'on':''}">${l}</button>`).join('')}</div></div>`+
+  form+(TV==='board'?board:list)+
+  `<h2 style="margin-top:26px">Handwerker und Dienste</h2><div class="card"><table class="stack"><thead><tr><th>Gewerk</th><th>Einsätze 2026</th><th>Reaktionszeit</th><th>Notiz</th></tr></thead><tbody>
+  ${[['Elektriker','2','gleicher Tag','Ausfall nur in einem Haus: sofort schicken'],['Klempner','1','nächster Nachmittag','Ersatzlösung für die Nacht anbieten'],['LG-Service (Klima)','1','nächster Tag','erst Techniker vor Ort, dann LG'],['Internet-Anbieter','–','offen','Schneller nur mit Jahresvertrag'],['Fahrer aus dem Dorf','4 Anfragen','nach Absprache','Transfer 400.000 IDR inkl. Supermarkt']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="small muted" style="margin-bottom:0">Namen und Nummern der Handwerker bitte ergänzen.</p></div>`}
+
+function vTeam(){
+  const o=(a,v)=>a.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${esc(l)}</option>`).join('');
+  return top('Team & Meldekette','Wer bei einer Störung sofort Bescheid bekommt und wer abends den Plan für morgen erhält.')+
+  `<div class="grid g2">
+   <div class="card"><h2>So läuft eine Störungsmeldung</h2><ol class="flow">
+    <li>Der Gast schreibt per <b>WhatsApp</b>, <b>E-Mail</b> oder im Airbnb-Chat, was kaputt ist, gern mit Foto.</li>
+    <li>Der Störungs-Agent legt sofort einen Eintrag in der <a href="#tickets">Wartungsliste</a> an und antwortet dem Gast.</li>
+    <li>Die Meldung geht sofort an <b>${esc(names(incR()))}</b>, damit alle Bescheid wissen.</li>
+    <li>Zuständig, Kostenvoranschlag, Rechnung und tatsächliche Kosten werden am Eintrag nachgetragen.</li></ol>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn p" data-op="sim">Testmeldung durchspielen</button></div></div>
+   <div class="card"><h2>Störungs-Kontakt für Gäste</h2><p class="small muted" style="margin-top:0">Steht im Anreise-PDF und in der Nachricht vor dem Check-in.</p><div class="form">
+    <label class="fld">WhatsApp-Nummer<input id="hot-wa" inputmode="tel" value="${esc(HOT.wa)}" placeholder="+62 …" autocomplete="off"></label>
+    <label class="fld">E-Mail-Adresse<input id="hot-em" type="email" value="${esc(HOT.em)}" placeholder="help@…" autocomplete="off"></label></div>
+    <p class="hint" style="margin:0">Am besten eine eigene WhatsApp-Business-Nummer und eine eigene Adresse. Eine Google-Gruppe als Adresse verteilt jede Mail automatisch an alle Mitglieder.</p></div></div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Personen</h2><button type="button" class="btn" data-op="padd">Person hinzufügen</button></div>
+   <p class="small muted">Nummern mit Ländervorwahl (+62 oder +49). Alles wird nur auf diesem Gerät gespeichert.</p>
+   <table class="stack team"><thead><tr><th>Name</th><th>Rolle</th><th>WhatsApp</th><th>E-Mail</th><th>Sprache</th><th>Bekommt</th><th></th></tr></thead><tbody>${TEAM.map(p=>`<tr>
+    <td><input class="in" data-pf="n" data-id="${p.id}" value="${esc(p.n)}" aria-label="Name" autocomplete="off"></td>
+    <td><input class="in" data-pf="r" data-id="${p.id}" value="${esc(p.r)}" aria-label="Rolle" autocomplete="off"></td>
+    <td><input class="in" data-pf="wa" data-id="${p.id}" value="${esc(p.wa)}" inputmode="tel" placeholder="+62 …" aria-label="WhatsApp-Nummer" autocomplete="off"></td>
+    <td><input class="in" data-pf="em" data-id="${p.id}" value="${esc(p.em)}" type="email" placeholder="name@…" aria-label="E-Mail" autocomplete="off"></td>
+    <td><select class="in" data-pf="lang" data-id="${p.id}" aria-label="Sprache">${o(Object.entries(LANG),p.lang)}</select></td>
+    <td><label class="cb"><input type="checkbox" data-pf="inc" data-id="${p.id}"${p.inc?' checked':''}> Störungen</label><label class="cb"><input type="checkbox" data-pf="day" data-id="${p.id}"${p.day?' checked':''}> Plan für morgen</label></td>
+    <td><button type="button" class="btn g" data-op="pdel" data-id="${p.id}">Entfernen</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="alert" style="margin-top:16px"><div><b>Stand:</b> Die automatische Weiterleitung braucht die WhatsApp-Business-API und ein Postfach für den Agent (Phase 2). Bis dahin öffnet „Per WhatsApp“ bei jedem Eintrag WhatsApp mit fertigem Text.</div></div>`}
+
+/* Plan für morgen */
+let MO=1,PVL='de';let PLAN=ls.get('dk-plan',{});
+const VIA={Grab:{id:'Grab',en:'Grab'},Gojek:{id:'Gojek',en:'Gojek'},Fahrer:{id:'sopir',en:'driver'},Roller:{id:'motor',en:'scooter'}};
+const AMAP={pkg:'pkg',eta:'time',pick:'pick',code2:'code'};
+const baliNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).replace(',','');
+function pkgAt(k){const w=Math.min(+ARR.when,k.s);return{d:iso(k.s-w),at:+ARR.when>k.s?'sofort':ARR.at}}
+function pkgSent(k){if(k.s===0&&k.b===1&&k.g==='Jonas K.')return S.arr.pkg;const p=pkgAt(k);return p.at==='sofort'||(p.d+' '+p.at)<=baliNow()}
+function dayPlan(o){const items=[];
+  B.forEach(b=>{const f=k=>k.b===b.id&&k.ch!=='req'&&k.ch!=='mnt';
+    const dep=BK.find(k=>f(k)&&k.s+k.n===o),arr=BK.find(k=>f(k)&&k.s===o);
+    const tks=S.tk.filter(t=>t.st<3&&t.b===b.id&&(t.pr==='hoch'||dep||arr));
+    if(!dep&&!arr&&!tks.length)return;
+    const ch=[],C=(t,k,de,id,en,ag)=>ch.push({t,k,de,id,en,ag});
+    if(dep){C('dep','co','Check-out bis 11:00, Haus abnehmen (Schäden, Inventar)','Check-out sebelum jam 11:00, cek rumah (kerusakan, inventaris)','Check-out by 11:00, inspect the house (damage, inventory)');
+      C('dep','clean',arr?'Reinigung und Wäsche bis 14:00 fertig, neue Gäste am selben Tag':'Reinigung und Wäsche',arr?'Bersihkan rumah dan cuci linen, selesai jam 14:00 (tamu baru hari yang sama)':'Bersihkan rumah dan cuci linen',arr?'Cleaning and laundry done by 14:00, new guests the same day':'Cleaning and laundry');
+      C('dep','code','Schlüsselbox-Code nach der Abreise ändern','Ganti kode kotak kunci setelah tamu pergi','Change the key box code after check-out');
+      C('dep','rev','Abschiedsnachricht mit Bitte um Bewertung','','', 'gast')}
+    if(arr){const late=!arr.eta||arr.eta>='18:00',v=arr.via||'';
+      C('arr','ready','Haus fertig: sauber, Klima, Licht, Warmwasser und WLAN getestet','Rumah siap: bersih, cek AC, lampu, air panas dan WiFi','House ready: clean, AC, lights, hot water and Wi-Fi tested');
+      if(b.pool)C('arr','pool','Pool sauber, Pumpe läuft','Kolam bersih, pompa jalan','Pool clean, pump running');
+      C('arr','pkg','Anreise-Paket mit Pin und PDF','','','gast');
+      if(!arr.eta)C('arr','eta','Ankunftszeit und Verkehrsmittel erfragen','','','gast');
+      if(late)C('arr','pick',arr.eta?'Ankunft nach Sonnenuntergang: jemand wartet mit Taschenlampe oben an der Straße':'Falls Ankunft nach Sonnenuntergang: jemand wartet oben an der Straße',arr.eta?'Tamu datang setelah gelap: tunggu di jalan atas dengan senter':'Kalau tamu datang setelah gelap: tunggu di jalan atas',arr.eta?'Arrival after dark: someone waits up on the road with a torch':'If arriving after dark: someone waits up on the road');
+      C('arr','code2','Neuer Schlüsselbox-Code für die Check-in-Nachricht','Kode kotak kunci baru untuk pesan check-in','New key box code for the check-in message')}
+    items.push({b,dep,arr,tks,ch})});
+  return items}
+const pkey=(o,b,k)=>iso(o)+'|'+b+'|'+k;
+function chkDone(o,b,c){if(c.k==='pkg'){const a=BK.find(k=>k.b===b&&k.s===o&&k.ch!=='req');return a?pkgSent(a):false}
+  if(o===0&&b===1&&AMAP[c.k]&&BK.some(k=>k.b===1&&k.s===0&&k.g==='Jonas K.'))return !!S.arr[AMAP[c.k]];
+  if(c.k==='eta')return false;return !!PLAN[pkey(o,b,c.k)]}
+function guestLine(k,l,dep){const P={de:'Pers.',id:'orang',en:'guests'}[l];
+  if(dep)return `${k.g} (${k.p} ${P})`;
+  const via=k.via?(VIA[k.via]||{})[l]||k.via:'';
+  const eta=k.eta?{de:`Ankunft ca. ${k.eta} Uhr${via?', '+via:''}`,id:`datang sekitar jam ${k.eta}${via?' naik '+via:''}`,en:`arriving around ${k.eta}${via?' by '+via:''}`}[l]:{de:'Ankunftszeit noch offen',id:'jam datang belum tahu',en:'arrival time not known yet'}[l];
+  return `${k.g} (${k.p} ${P}, ${CH[k.ch]}), ${eta}`}
+function planText(o,l){const P=dayPlan(o),loc=l==='id'?'id-ID':l==='en'?'en-GB':'de-DE',dt=day(o).toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
+  const W={de:['heute','morgen','übermorgen'],id:['hari ini','besok','lusa'],en:['today','tomorrow','the day after tomorrow']}[l][o];
+  const H={de:['Desa Kayu – Plan für '+W,'ABREISE','ANREISE','OFFENE TICKETS','Keine An- oder Abreisen.','Abhaken in der App'],
+    id:['Desa Kayu – Rencana '+W,'CHECK-OUT','CHECK-IN','TIKET TERBUKA','Tidak ada tamu datang atau pergi.','Centang di aplikasi'],
+    en:['Desa Kayu – plan for '+W,'CHECK-OUT','CHECK-IN','OPEN TICKETS','No arrivals or departures.','Tick off in the app']}[l];
+  let s=H[0]+', '+dt+'\n';const deps=P.filter(i=>i.dep),arrs=P.filter(i=>i.arr),tks=P.flatMap(i=>i.tks);
+  if(!deps.length&&!arrs.length)s+='\n'+H[4]+'\n';
+  const items=(i,t)=>i.ch.filter(c=>c.t===t&&!c.ag).map(c=>`  ${chkDone(o,i.b.id,c)?'☑':'☐'} ${c[l]}\n`).join('');
+  if(deps.length)s+='\n'+H[1]+'\n'+deps.map(i=>`• ${i.b.n}: ${guestLine(i.dep,l,true)}\n`+items(i,'dep')).join('');
+  if(arrs.length)s+='\n'+H[2]+'\n'+arrs.map(i=>`• ${i.b.n}: ${guestLine(i.arr,l)}\n`+items(i,'arr')).join('');
+  if(tks.length)s+='\n'+H[3]+'\n'+tks.map(t=>`• ${tkH(t,l)}: ${l==='id'?t.tid||t.t:l==='en'?t.ten||t.t:t.t} (${l==='de'?t.pr:PRX[t.pr][l]})\n`).join('');
+  return s+'\n'+H[5]+': '+APPURL()+'#morgen'}
+function morgenStats(o){const P=dayPlan(o);let n=0,d=0;P.forEach(i=>i.ch.filter(c=>!c.ag).forEach(c=>{n++;if(chkDone(o,i.b.id,c))d++}));return{P,n,d,arr:P.filter(i=>i.arr).length,dep:P.filter(i=>i.dep).length}}
+function vMorgen(){const o=MO,{P,n,d,arr,dep}=morgenStats(o),W=['heute','morgen','übermorgen'][o],R=dayR();
+  const li=(i,c)=>{const dn=chkDone(o,i.b.id,c);if(c.ag){const st=c.k==='pkg'?(()=>{const a=i.arr,p=pkgAt(a);return dn?'gesendet':'geplant '+(p.at==='sofort'?'sofort':dmy(p.d)+', '+p.at)})():dn?'erledigt':'fragt nach';
+      return `<li class="ag"><span>${esc(c.de)}</span><span class="row" style="gap:6px">${agTag(c.ag)}<span class="tag ${dn?'ok':'warn'}">${st}</span></span></li>`}
+    return `<li><button type="button" data-op="pchk" data-b="${i.b.id}" data-k="${c.k}"><span>${esc(c.de)}</span><span class="tag ${dn?'ok':'hot'}">${dn?'erledigt':'offen'}</span></button></li>`};
+  const card=i=>`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0"><span class="${i.b.pool?'pool':'nopool'}"></span>${esc(i.b.n)}</h2><div class="row">${i.dep&&i.arr?'<span class="tag warn">Wechsel</span>':''}${i.dep?'<span class="tag warn">Abreise</span>':''}${i.arr?'<span class="tag hot">Anreise</span>':''}</div></div>
+   ${i.dep?`<p class="small" style="margin:10px 0 0"><b>Abreise:</b> ${esc(guestLine(i.dep,'de',true))}, Check-out bis 11:00</p><ul class="chk">${i.ch.filter(c=>c.t==='dep').map(c=>li(i,c)).join('')}</ul>`:''}
+   ${i.arr?`<p class="small" style="margin:12px 0 0"><b>Anreise:</b> ${esc(guestLine(i.arr,'de'))}</p><ul class="chk">${i.ch.filter(c=>c.t==='arr').map(c=>li(i,c)).join('')}</ul>`:''}
+   ${i.tks.length?`<p class="small" style="margin:12px 0 4px"><b>Offene Tickets</b></p>${i.tks.map(t=>`<button type="button" class="tkl" data-op="tkopen" data-id="${esc(t.id)}"><span>${esc(t.t)}</span><span class="tag ${t.pr==='hoch'?'hot':'warn'}">${t.pr}</span></button>`).join('')}`:''}</div>`;
+  const pv=planText(o,PVL);COPY.plan=pv;
+  return top('Plan für '+W,day(o).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+' · '+(arr+dep?`${arr} ${arr===1?'Anreise':'Anreisen'}, ${dep} ${dep===1?'Abreise':'Abreisen'} · ${d} von ${n} Punkten erledigt`:'keine An- oder Abreisen'))+
+  `<div class="seg" role="group" aria-label="Tag" style="margin-bottom:16px">${['Heute','Morgen','Übermorgen'].map((l,i)=>`<button type="button" data-op="mo" data-v="${i}" class="${o===i?'on':''}">${l}</button>`).join('')}</div>
+  ${P.length?`<div class="grid g2">${P.map(card).join('')}</div>`:`<div class="card empty"><h2>Keine An- oder Abreisen ${W}</h2><p>Nichts vorzubereiten.</p></div>`}
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Erinnerung am Vorabend</h2><p class="small muted" style="margin:4px 0 0">Der Betriebs-Agent schickt den Plan für morgen jeden Abend an alle mit „Plan für morgen“ im <a href="#team">Team</a>.</p></div>
+   <label class="fld" style="max-width:170px">Uhrzeit (Bali)<input type="time" id="rem-at" value="${esc(REM.at)}"></label></div>
+   ${R.length?`<table class="stack" style="margin-top:10px"><thead><tr><th>Empfänger</th><th>Sprache</th><th>Senden</th></tr></thead><tbody>${R.map(p=>`<tr><td><b>${esc(p.n||'(ohne Namen)')}</b><div class="hint">${esc(p.r)}</div></td><td>${LANG[p.lang]}</td><td><div class="row">${sendBtns(p,'Desa Kayu: Plan für '+W,planText(o,p.lang),'plan-'+p.id)}</div></td></tr>`).join('')}</tbody></table>`:'<p>Noch niemand eingetragen. <a href="#team">Team &amp; Meldekette</a></p>'}
+   <div class="row" style="justify-content:space-between;margin-top:14px"><b>Vorschau</b><div class="seg" role="group" aria-label="Sprache der Vorschau">${Object.entries(LANG).map(([k,l])=>`<button type="button" data-op="pvl" data-v="${k}" class="${PVL===k?'on':''}">${k==='id'?'Bahasa':l}</button>`).join('')}</div></div>
+   <blockquote class="msg" style="margin-top:8px">${esc(pv)}</blockquote>
+   <p class="hint" style="margin-bottom:0">Im Prototyp verschickt der Agent noch nichts selbst. „Per WhatsApp“ öffnet WhatsApp mit dem fertigen Text.</p></div>`}
+
+/* Anreise-Paket */
+const DEFMSG=`Hi {name}, we're looking forward to welcoming you to {house} on {date}!
+
+Here is the location pin: {pin}
+Please switch Google Maps to motorbike mode. In car mode it often shows a wrong route.
+
+Our arrival guide with photos of every step is attached as a PDF.
+
+Could you let us know roughly what time you'll arrive and how you're coming (Grab, Gojek, driver or scooter)? If you arrive after dark, someone will meet you up on the road.
+
+Your key box code follows in a personal message on your arrival day.
+{contact}
+See you soon!
+Team Desa Kayu`;
+const ARR0={pin:'',when:1,at:'10:00',ch:{air:true,wa:true,em:true},
+  st:{s1:'Open the location pin in Google Maps and switch to motorbike mode. In car mode, Maps often shows a wrong route.',
+    s2:'Your driver stops up on the road at point 1. This is a private house, not part of Desa Kayu. Cars cannot turn at the end of the lane, so please get out here.',
+    s3:'Walk down the narrow path to point 2, the scooter parking. This is where Desa Kayu begins, about 50 m on foot.',
+    s5:'Check-in is from 3 pm, check-out by 11 am. The key box is at your door. The code comes in a personal message on your arrival day.'},
+  h:{1:'Ulin is the second house on the right.',2:'',3:'After the second house on the right, turn left at the garden and take the stairs to Pring.',4:'Srawung is the third house on the right.'},
+  hok:{1:true},th:{},msg:DEFMSG};
+let ARR=Object.assign(clone(ARR0),ls.get('dk-arr',{}));
+const saveARR=()=>{try{localStorage.setItem('dk-arr',JSON.stringify(ARR))}catch(e){toast('Der Gerätespeicher ist voll.')}};
+const STEPS=[['s1','Navigate with the pin','Screenshot von Google Maps oder Foto der Einfahrt'],['s2','Stop up on the road','Punkt 1, von der Straße aus fotografiert'],['s3','Walk down to the scooter parking','Der schmale Weg und Punkt 2'],['s4','Find your house','Das Haus von außen'],['s5','Check-in','Die Schlüsselbox an der Tür']];
+let PDFX=null,ASEL=1;
+const pinOk=s=>/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\b/.test(String(s||'').trim());
+function arrMsg(k){const c=[HOT.wa?'WhatsApp '+HOT.wa:'',HOT.em?'email '+HOT.em:''].filter(Boolean).join(' or ');
+  const name=/&| und | and /.test(k.g)?k.g:k.g.split(' ')[0];
+  return ARR.msg.replace(/\{name\}/g,name).replace(/\{house\}/g,bn(k.b)).replace(/\{date\}/g,day(k.s).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))
+   .replace(/\{pin\}/g,ARR.pin||'[Pin fehlt]').replace(/\{contact\}/g,c?'\nAnything not working during your stay? '+c+'.\n':'')}
+function arrPhoto(key,f){tkPhotoIn(f,async(blob,thumb)=>{try{await IDB.put('arr-'+key,blob)}catch(e){toast('Das Foto konnte nicht gespeichert werden.');return}ARR.th[key]=thumb;saveARR();PDFX=null;render();toast('Foto gespeichert.')})}
+async function makePdf(bid){const h=B.find(x=>x.id===bid);if(!h)return;
+  if(!pinOk(ARR.pin)){toast('Bitte zuerst den Google-Maps-Pin eintragen.');document.getElementById('ap-pin')?.focus();return}
+  if(!String(ARR.h[bid]||'').trim()){toast('Bitte zuerst die Wegbeschreibung für '+h.n+' eintragen.');return}
+  PDFX={busy:true,b:bid};render();
+  try{const {jsPDF}=await import('./vendor/jspdf.js');
+    const d=new jsPDF({unit:'mm',format:'a4'}),W=210,M=16,ink=[15,42,46];let y;
+    d.setProperties({title:'Desa Kayu – How to find '+h.n,author:'Desa Kayu'});
+    d.setFillColor(13,92,100);d.rect(0,0,W,40,'F');d.setTextColor(255,255,255);
+    d.setFont('helvetica','bold');d.setFontSize(24);d.text('Desa Kayu',M,18);
+    d.setFont('helvetica','normal');d.setFontSize(14);d.text('How to find '+h.n,M,27);d.setFontSize(10);d.text('Kaba-Kaba, near Canggu, Bali',M,34);
+    y=48;d.setFillColor(238,244,243);d.roundedRect(M,y,W-2*M,22,3,3,'F');d.link(M,y,W-2*M,22,{url:ARR.pin.trim()});
+    d.setTextColor(...ink);d.setFont('helvetica','bold');d.setFontSize(12);d.text('Location pin',M+5,y+8);
+    d.setTextColor(14,124,134);d.setFont('helvetica','normal');d.setFontSize(11);d.textWithLink('Open in Google Maps (switch to motorbike mode)',M+5,y+14.5,{url:ARR.pin.trim()});
+    d.setFontSize(8.5);d.setTextColor(87,105,108);d.text(d.splitTextToSize(ARR.pin.trim(),W-2*M-10)[0],M+5,y+19);
+    y+=32;
+    const steps=STEPS.map(([k,t],i)=>({n:i+1,t,txt:k==='s4'?ARR.h[bid]:ARR.st[k],img:k==='s4'?'h'+bid:k}));
+    for(const s of steps){
+      const blob=await IDB.get('arr-'+s.img).catch(()=>null);let iw=0,ih=0,bytes=null;
+      if(blob){const bm=await createImageBitmap(blob);const r=bm.height/bm.width;bm.close&&bm.close();iw=64;ih=iw*r;if(ih>64){ih=64;iw=ih/r}bytes=new Uint8Array(await blob.arrayBuffer())}
+      const tx=M+12+(blob?iw+6:0),tw=W-M-tx;d.setFont('helvetica','normal');d.setFontSize(11);const lines=d.splitTextToSize(String(s.txt||''),tw);
+      const bh=Math.max(ih,9+lines.length*5.3);if(y+bh>282){d.addPage();y=18}
+      d.setFillColor(232,69,44);d.circle(M+4,y+4,4,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(11);d.text(String(s.n),M+4,y+5.6,{align:'center'});
+      if(bytes)d.addImage(bytes,'JPEG',M+12,y,iw,ih);
+      d.setTextColor(...ink);d.setFontSize(13);d.text(s.t,tx,y+5);d.setFont('helvetica','normal');d.setFontSize(11);d.text(lines,tx,y+11.5,{lineHeightFactor:1.4});
+      y+=bh+9}
+    const box=(title,txt)=>{d.setFont('helvetica','normal');d.setFontSize(11);const L=d.splitTextToSize(txt,W-2*M-10),bh=14+L.length*5.3;if(y+bh>285){d.addPage();y=18}
+      d.setFillColor(251,240,217);d.roundedRect(M,y,W-2*M,bh,3,3,'F');d.setTextColor(...ink);d.setFont('helvetica','bold');d.setFontSize(12);d.text(title,M+5,y+8);
+      d.setFont('helvetica','normal');d.setFontSize(11);d.text(L,M+5,y+14.5,{lineHeightFactor:1.4});y+=bh+6};
+    box('Arriving after dark?','Please tell us your arrival time. Someone will meet you up on the road with a torch.');
+    const c=[HOT.wa?'WhatsApp: '+HOT.wa:'',HOT.em?'Email: '+HOT.em:''].filter(Boolean).join('   ');
+    if(c)box('Something not working?','Send us a message with a photo, we will take care of it right away.   '+c);
+    const blob=d.output('blob'),name='Desa-Kayu-Arrival-'+h.n+'.pdf';
+    PDFX={blob,name,url:URL.createObjectURL(blob),b:bid};render();toast('Das PDF für '+h.n+' ist fertig.')}
+  catch(e){PDFX=null;render();toast('Das PDF konnte nicht erstellt werden: '+e.message)}}
+async function sharePdf(){if(!PDFX||!PDFX.blob)return;const f=new File([PDFX.blob],PDFX.name,{type:'application/pdf'});
+  try{await navigator.share({files:[f],title:PDFX.name})}catch(e){if(e.name!=='AbortError')toast('Teilen geht hier nicht. Bitte „PDF öffnen“ nutzen.')}}
+function vAnr(){
+  const up=BK.filter(k=>k.ch!=='req'&&k.ch!=='mnt'&&k.s>=0&&k.s<=14).sort((a,b)=>a.s-b.s);
+  const miss=[];if(!pinOk(ARR.pin))miss.push('Google-Maps-Pin fehlt');
+  const nph=STEPS.filter(([k])=>k!=='s4'&&!ARR.th[k]).length+B.filter(b=>!ARR.th['h'+b.id]).length;if(nph)miss.push(nph+' Fotos fehlen noch');
+  B.forEach(b=>{if(!String(ARR.h[b.id]||'').trim())miss.push('Wegbeschreibung für '+b.n+' fehlt');else if(!ARR.hok[b.id])miss.push(b.n+': Weg aus der Auswertung, vor Ort prüfen')});
+  const ph=(key,hint)=>`<label class="ph" for="ap-${key}">${ARR.th[key]?`<img src="${ARR.th[key]}" alt="Foto: ${esc(hint)}">`:`<span>+ Foto<br>${esc(hint)}</span>`}</label><input type="file" id="ap-${key}" accept="image/*" class="vh">${ARR.th[key]?`<button type="button" class="btn g" data-op="aprm" data-k="${key}" style="min-height:36px;padding:4px 8px;font-size:13px">Foto entfernen</button>`:''}`;
+  const nx=up.find(k=>k.s>0)||up[0];
+  if(nx)COPY.amsg=arrMsg(nx);
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]}));
+  import('./vendor/jspdf.js').catch(()=>{});
+  return top('Anreise-Paket','Geht vor dem Check-in an jeden Gast: Google-Pin, Wegbeschreibung mit Fotos als PDF und die wichtigsten Infos. Die Anreise war 2026 das Problem Nr. 1.')+
+  `${miss.length?`<div class="alert"><div><b>Noch offen:</b> ${miss.map(esc).join(' · ')}</div></div>`:''}
+  <div class="grid g2">
+   <div class="card"><h2>Google-Maps-Pin</h2><label class="fld">Link zum Ort<input id="ap-pin" value="${esc(ARR.pin)}" placeholder="https://maps.app.goo.gl/…" autocomplete="off" inputmode="url"></label>
+    <p class="hint">In Google Maps lange auf den Ort tippen, dann „Teilen“ und „Link kopieren“. Tipp: den Pin dort setzen, wo Fahrer halten sollen (Punkt 1 oben an der Straße).</p>
+    ${pinOk(ARR.pin)?`<a class="btn" href="${esc(ARR.pin)}" target="_blank" rel="noopener">Pin testen ↗</a>`:''}</div>
+   <div class="card"><h2>Versand</h2><div class="form">
+    <label class="fld">Wann<select id="ap-when">${[[3,'3 Tage vor Anreise'],[2,'2 Tage vor Anreise'],[1,'1 Tag vor Anreise'],[0,'Am Anreisetag morgens']].map(([v,l])=>`<option value="${v}"${+ARR.when===v?' selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="fld">Uhrzeit (Bali)<input type="time" id="ap-at" value="${esc(ARR.at)}"></label></div>
+    <div class="row" style="gap:16px">${[['air','Airbnb-Chat (Text und Pin)'],['wa','WhatsApp (Text und PDF)'],['em','E-Mail (Text und PDF)']].map(([k,l])=>`<label class="cb"><input type="checkbox" id="ap-ch-${k}"${ARR.ch[k]?' checked':''}> ${l}</label>`).join('')}</div>
+    <p class="hint" style="margin-bottom:0">Die Fotos könnt ihr zusätzlich im Ankunftsleitfaden des Airbnb-Inserats hinterlegen.</p></div></div>
+  <div class="card" style="margin-top:16px"><h2>Geplante Nachrichten (14 Tage)</h2>${up.length?`<table class="stack"><thead><tr><th>Gast</th><th>Haus</th><th>Anreise</th><th>Anreise-Paket</th></tr></thead><tbody>${up.map(k=>{const p=pkgAt(k),s=pkgSent(k);return`<tr><td><b>${esc(k.g)}</b></td><td>${bn(k.b)}</td><td>${fd(k.s)}</td><td><span class="tag ${s?'ok':'warn'}">${s?'gesendet':'geplant'}</span> <span class="hint">${p.at==='sofort'?'sofort nach Buchung':dmy(p.d)+', '+p.at}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="muted">Keine Anreisen in den nächsten 14 Tagen.</p>'}</div>
+  <div class="card" style="margin-top:16px"><h2>Wegbeschreibung mit Fotos</h2><p class="small muted" style="margin-top:0">Auf Englisch, so steht es im PDF. Fotos am besten bei Tageslicht und im Querformat.</p>
+   ${STEPS.map(([k,t,hint],i)=>k==='s4'?`<div class="step"><div class="num">${i+1}</div><div class="w2"><b>${t}</b><p class="hint" style="margin:2px 0 8px">Pro Haus eigener Weg und eigenes Foto.</p>
+     <div class="hs">${B.map(b=>`<div class="hsi"><b>${esc(b.n)}</b>${String(ARR.h[b.id]||'').trim()&&!ARR.hok[b.id]?' <span class="chk2">prüfen</span>':''}${ph('h'+b.id,hint)}<textarea class="ta" data-ah="${b.id}" aria-label="Weg zu ${esc(b.n)}" placeholder="z. B. ${esc(b.n)} is the … house on the right.">${esc(ARR.h[b.id]||'')}</textarea>${String(ARR.h[b.id]||'').trim()&&!ARR.hok[b.id]?`<button type="button" class="btn g" data-op="hok" data-b="${b.id}" style="min-height:36px;padding:4px 8px;font-size:13px">Stimmt so</button>`:''}</div>`).join('')}</div></div></div>`
+    :`<div class="step"><div class="num">${i+1}</div><div>${ph(k,hint)}</div><div><b>${t}</b><textarea class="ta" data-as="${k}" aria-label="${esc(t)}">${esc(ARR.st[k]||'')}</textarea></div></div>`).join('')}</div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h2>PDF erstellen</h2><div class="row"><label class="fld" style="flex:1 1 160px">Haus<select id="ap-house">${B.map(b=>`<option value="${b.id}"${ASEL===b.id?' selected':''}>${esc(b.n)}</option>`).join('')}</select></label></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn p" data-op="mkpdf"${PDFX&&PDFX.busy?' disabled':''}>PDF erstellen</button>${PDFX&&PDFX.busy?'<span role="status"><span class="spin" aria-hidden="true"></span> Wird erstellt …</span>':''}</div>
+    ${PDFX&&PDFX.url?`<div class="lesson" style="margin-top:12px"><b>Fertig: ${esc(PDFX.name)}</b><div class="row" style="margin-top:6px"><a class="btn p" href="${PDFX.url}" download="${esc(PDFX.name)}" target="_blank" rel="noopener">PDF öffnen</a>${canShare?'<button type="button" class="btn" data-op="pdfshare">Teilen (WhatsApp, Mail …)</button>':''}</div></div>`:''}
+    <p class="hint" style="margin-bottom:0">Gästekontakt im PDF: ${HOT.wa||HOT.em?esc([HOT.wa,HOT.em].filter(Boolean).join(', ')):'noch keiner (unter <a href="#team">Team &amp; Meldekette</a> eintragen)'}.</p></div>
+   <div class="card"><h2>Nachricht vor dem Check-in</h2><textarea class="ta" id="ap-msg" rows="12" aria-label="Nachricht vor dem Check-in">${esc(ARR.msg)}</textarea>
+    <p class="hint">Platzhalter: {name}, {house}, {date}, {pin}, {contact}</p>
+    ${nx?`<p class="small" style="margin:10px 0 4px"><b>Vorschau für ${esc(nx.g)} (${bn(nx.b)}, ${fd(nx.s)})</b></p><blockquote class="msg">${esc(COPY.amsg)}</blockquote>
+    <div class="row" style="margin-top:8px"><a class="btn" href="${esc(waLink('',COPY.amsg))}" target="_blank" rel="noopener">Per WhatsApp teilen</a><button type="button" class="btn g" data-op="copy" data-k="amsg">Text kopieren</button>${ARR.msg!==DEFMSG?'<button type="button" class="btn g" data-op="msgreset">Vorlage wiederherstellen</button>':''}</div>`:''}</div></div>`}
+
+/* Aktionen und Eingaben */
+function opAct(a,t){const id=t.dataset.id;
+  if(a==='newtk'){TF=blankTF();if(view!=='tickets')location.hash='tickets';else render();setTimeout(()=>document.getElementById('tkform')?.scrollIntoView({block:'start'}),60);return}
+  if(a==='tfdrop'){TF=null;render();return}
+  if(a==='tfsave')return tkCreate();
+  if(a==='tfphrm'){TF.thumb=null;TF.blob=null;render();return}
+  if(a==='tv'){TV=t.dataset.v;ls.set('dk-tv',TV);render();return}
+  if(a==='tfl'){TFL=t.dataset.v;render();return}
+  if(a==='tkopen')return tkPop(id);
+  if(a==='popx'){POP.innerHTML='';TD=null;return}
+  if(a==='tksave')return tkSave();
+  if(a==='tkbel')return linkBel();
+  if(a==='fwd')return fwdPop(id);
+  if(a==='sim')return simulate();
+  if(a==='copy')return copyTxt(COPY[t.dataset.k]||'');
+  if(a==='padd'){TEAM.push({id:'p'+Date.now().toString(36),n:'',r:'',wa:'',em:'',lang:'de',inc:true,day:false});saveTEAM();render();const i=[...document.querySelectorAll('[data-pf="n"]')].pop();i&&i.focus();return}
+  if(a==='pdel'){const i=TEAM.findIndex(p=>p.id===id);if(i<0)return;const p=TEAM.splice(i,1)[0];saveTEAM();render();undoFn=()=>{TEAM.splice(i,0,p);saveTEAM();render()};toast((p.n||'Person')+' entfernt.',true);return}
+  if(a==='pchk'){const b=+t.dataset.b,k=t.dataset.k;
+    if(MO===0&&b===1&&AMAP[k]&&BK.some(x=>x.b===1&&x.s===0&&x.g==='Jonas K.')){snap();S.arr[AMAP[k]]=!S.arr[AMAP[k]]}
+    else{const key=pkey(MO,b,k);if(PLAN[key])delete PLAN[key];else PLAN[key]=1;ls.set('dk-plan',PLAN)}
+    render();return}
+  if(a==='mo'){MO=+t.dataset.v;render();return}
+  if(a==='pvl'){PVL=t.dataset.v;render();return}
+  if(a==='mkpdf')return makePdf(+document.getElementById('ap-house').value);
+  if(a==='pdfshare')return sharePdf();
+  if(a==='aprm'){const k=t.dataset.k;delete ARR.th[k];saveARR();IDB.del('arr-'+k).catch(()=>{});PDFX=null;render();toast('Foto entfernt.');return}
+  if(a==='hok'){ARR.hok[t.dataset.b]=true;saveARR();render();return}
+  if(a==='msgreset'){ARR.msg=DEFMSG;saveARR();render();return}}
+function opInput(i){
+  if(i.dataset.tf&&TF){TF[i.dataset.tf]=i.type==='checkbox'?i.checked:i.value;return true}
+  if(i.dataset.ah){ARR.h[i.dataset.ah]=i.value;ARR.hok[i.dataset.ah]=true;PDFX=null;saveARR();return true}
+  if(i.dataset.as){ARR.st[i.dataset.as]=i.value;PDFX=null;saveARR();return true}
+  if(i.id==='ap-msg'){ARR.msg=i.value;saveARR();return true}
+  if(i.id==='ap-pin'){ARR.pin=i.value.trim();PDFX=null;saveARR();return true}
+  if(i.dataset.pf&&i.type!=='checkbox'&&i.tagName==='INPUT'){const p=TEAM.find(x=>x.id===i.dataset.id);if(p){p[i.dataset.pf]=i.value;saveTEAM()}return true}
+  if(i.id==='hot-wa'||i.id==='hot-em'){HOT[i.id.slice(4)]=i.value.trim();ls.set('dk-hot',HOT);return true}
+  return false}
+function opChange(i){
+  if(i.dataset.tf&&TF){TF[i.dataset.tf]=i.type==='checkbox'?i.checked:i.value;return true}
+  if(i.id==='tk-cam'||i.id==='tk-file'){const f=i.files&&i.files[0];i.value='';const my=TF;tkPhotoIn(f,(blob,thumb)=>{if(TF!==my)return;TF.blob=blob;TF.thumb=thumb;render()});return true}
+  if(i.id&&i.id.startsWith('ap-')&&i.type==='file'){const f=i.files&&i.files[0];i.value='';arrPhoto(i.id.slice(3),f);return true}
+  if(i.dataset.pf){const p=TEAM.find(x=>x.id===i.dataset.id);if(!p)return true;const k=i.dataset.pf;p[k]=i.type==='checkbox'?i.checked:i.value;saveTEAM();
+    if(k==='wa'&&p.wa&&!waNum(p.wa))toast('Bitte die Nummer mit Ländervorwahl eingeben, z. B. +62 812 … oder +49 171 …');
+    else if(k==='em'&&p.em&&!emOk(p.em))toast('Diese E-Mail-Adresse sieht unvollständig aus.');
+    else if(i.type==='checkbox')toast('Gespeichert.');return true}
+  if(i.id==='hot-wa'&&HOT.wa&&!waNum(HOT.wa)){toast('Bitte die Nummer mit Ländervorwahl eingeben, z. B. +62 812 …');return true}
+  if(i.id==='ap-pin'){if(ARR.pin&&!pinOk(ARR.pin))toast('Das sieht nicht wie ein Google-Maps-Link aus (maps.app.goo.gl/… oder google.com/maps/…).');render();return true}
+  if(i.id==='ap-when'){ARR.when=+i.value;saveARR();render();return true}
+  if(i.id==='ap-at'){if(i.value){ARR.at=i.value;saveARR();render()}return true}
+  if(i.id&&i.id.startsWith('ap-ch-')){ARR.ch[i.id.slice(6)]=i.checked;saveARR();return true}
+  if(i.id==='ap-house'){ASEL=+i.value;return true}
+  if(i.id==='rem-at'){if(i.value){REM.at=i.value;ls.set('dk-rem',REM);toast('Erinnerung jeden Abend um '+REM.at+' Uhr (Bali).')}return true}
+  return false}
+POP.addEventListener('click',e=>{const t=e.target.closest('button[data-op]');if(t)opAct(t.dataset.op,t)});
+POP.addEventListener('change',e=>{const i=e.target;if(i.id==='td-photo'){const f=i.files&&i.files[0];i.value='';tkPhoto(TD,f)}});
+function wStats(){const y=String(T0.getFullYear()),open=S.tk.filter(t=>t.st<3),done=S.tk.filter(t=>t.st===3&&tkCost(t)!=null&&(!t.d||t.d.startsWith(y)));return{y,paid:done.reduce((a,t)=>a+tkCost(t),0),est:open.reduce((a,t)=>a+(t.est||0),0)}}
+
+function vMehr(){const o=S.tk.filter(x=>x.st<3).length,m=morgenStats(1);return top('Mehr','Weitere Bereiche von Desa Kayu.')+
+  `<div class="card more">${[['morgen','Plan für morgen',`${m.arr} ${m.arr===1?'Anreise':'Anreisen'}, ${m.dep} ${m.dep===1?'Abreise':'Abreisen'} · Erinnerung um ${REM.at}`],['tickets','Wartung & Störungen',o+' offen · Fotos, Kostenvoranschläge, Kosten'],['anreise','Anreise-Paket','Google-Pin, Wegbeschreibung mit Fotos, PDF'],['belege','Belege','Rechnungen fotografieren, Google Drive'],['anfragen','Langzeit-Anfragen',S.ld.length+' offen, Monatspreise'],['team','Team & Meldekette','Wer bei Störungen Bescheid bekommt'],['wissen','Wissensdatenbank','Anreise, WLAN, Regeln, Preise'],['finanzen','Finanzen','Einnahmen, Kosten, Investoren'],['agents','Agents & Notbremse','Selbstständigkeit, Regeln, Antwortzeiten']].map(r=>`<a href="#${r[0]}"><div>${r[1]}<span class="muted">${r[2]}</span></div><span aria-hidden="true">›</span></a>`).join('')}</div>`+instHint()}
+
+const V={mehr:vMehr,dashboard:vDash,freigaben:vAp,kalender:vCal,posteingang:vIn,anfragen:vLd,tickets:vTk,wissen:vKb,finanzen:vFin,agents:vAg,belege:vBel,morgen:vMorgen,anreise:vAnr,team:vTeam};
+const SUB=['anfragen','tickets','wissen','finanzen','agents','belege','morgen','anreise','team','mehr'];
 function render(){
-  document.getElementById('main').innerHTML=V[view]()+'<p class="note">Prototyp: Häuser, Probleme, Preise und Lernfälle stammen aus der Airbnb-Auswertung 2026. Gästenamen sind geändert, Finanzzahlen sind Beispiele (außer euren erfassten Belegen).</p>';
+  document.getElementById('main').innerHTML=V[view]()+'<p class="note">Prototyp: Häuser, Probleme, Preise und Lernfälle stammen aus der Airbnb-Auswertung 2026. Gästenamen sind geändert, Finanzzahlen und Wartungskosten sind Beispiele (außer euren eigenen Einträgen und Belegen).</p>';
+  ls.set('dk-tk',{v:1,tk:S.tk});
   for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.r===view||(a.dataset.r==='mehr'&&SUB.includes(view)&&matchMedia('(max-width:900px)').matches));counts()}
-function route(){const h=location.hash.slice(1);view=V[h]?h:'dashboard';document.getElementById('pop').innerHTML='';render();window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),pv=view;view=V[h]?h:'dashboard';if(view==='morgen'&&pv!=='morgen')MO=1;if(view!=='belege')BLINK=null;TD=null;document.getElementById('pop').innerHTML='';render();window.scrollTo(0,0)}
 
 const main=document.getElementById('main');
 main.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.go){location.hash=t.dataset.go;return}
   if(t.dataset.bl){blAct(t.dataset.bl,t);return}
+  if(t.dataset.op){opAct(t.dataset.op,t);return}
   if(t.id==='instx'){hideInst=true;ls.set('dk-inst',1);render();return}
   if(t.dataset.cur){cur=t.dataset.cur;render();return}
   if(t.dataset.bk){bkPop(+t.dataset.bk);return}
@@ -901,7 +1327,8 @@ main.addEventListener('click',e=>{
   if(t.dataset.th){sel=t.dataset.th;S.th.find(x=>x.id===sel).un=false;render();return}
   if(t.id==='sug'){document.getElementById('cm').value=S.th.find(x=>x.id===sel).sug||'';return}
   if(t.id==='send'){const v=document.getElementById('cm').value.trim();if(!v)return;snap();const h=S.th.find(x=>x.id===sel);h.m.push({o:1,h:1,w:'Du',x:v});S.feed.unshift({t:now(),ag:'',x:'Nachricht an '+h.n+' selbst gesendet'});render();toast('Gesendet (im Prototyp nur angezeigt).',true);return}
-  if(t.dataset.tk){snap();const k=S.tk.find(x=>x.id===t.dataset.tk);k.st++;render();toast(k.id+' ist jetzt „'+ST[k.st]+'“.',true);return}
+  if(t.dataset.tk){snap();const k=S.tk.find(x=>x.id===t.dataset.tk);k.st++;if(k.st===3)S.feed.unshift({t:now(),ag:'stoer',x:k.id+' erledigt: '+k.t});render();
+    if(k.st===3&&tkCost(k)==null){tkPop(k.id,'cost');toast(k.id+' ist erledigt. Bitte noch die tatsächlichen Kosten eintragen.',true)}else toast(k.id+' ist jetzt „'+ST[k.st]+'“.',true);return}
   if(t.dataset.ld){snap();const l=S.ld.find(x=>x.id===t.dataset.ld);S.ld=S.ld.filter(x=>x!==l);S.feed.unshift({t:now(),ag:'gast',x:l.t+(t.dataset.to==='won'?': gebucht':': verloren')});render();toast(t.dataset.to==='won'?'Als gebucht markiert.':'Als verloren markiert.',true);return}
   if(t.id==='cohost'){snap();S.cohost=!S.cohost;render();return}
   const ag=t.closest('.ag');
@@ -909,10 +1336,11 @@ main.addEventListener('click',e=>{
   if(ag&&t.dataset.pause){snap();const k=ag.dataset.k;if(S.paused[k])delete S.paused[k];else S.paused[k]=1;render();return}
   if(t.id==='stopall'){snap();const all=Object.keys(S.paused).length===S.ag.length;S.paused={};if(!all)S.ag.forEach(a=>S.paused[a.k]=1);render();toast(all?'Alle Agents laufen wieder.':'Alle Agents pausiert.',true);return}
 });
-main.addEventListener('input',e=>{const i=e.target;if(i.dataset.bf&&BX)BX.f[i.dataset.bf]=i.value;else if(i.id==='bl-note')blNote=i.value});
+main.addEventListener('input',e=>{const i=e.target;if(opInput(i))return;if(i.dataset.bf&&BX)BX.f[i.dataset.bf]=i.value;else if(i.id==='bl-note')blNote=i.value});
 main.addEventListener('toggle',e=>{if(e.target.id==='bl-set')setOpen=e.target.open},true);
 main.addEventListener('change',e=>{
   const i=e.target;if(i.dataset.bf&&BX){BX.f[i.dataset.bf]=i.value;return}
+  if(opChange(i))return;
   if(i.id==='bl-cam'||i.id==='bl-file'){const f=i.files&&i.files[0];i.value='';onFile(f);return}
   if(!i.id)return;
   if(i.id.startsWith('lim-')){const k=i.id.slice(4),v=parseInt(i.value.replace(/\D/g,''))||0;snap();S.ag.find(x=>x.k===k).lim=v;i.value=v.toLocaleString('de-DE');toast('Grenze gespeichert.',true)}
